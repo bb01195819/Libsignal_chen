@@ -1,0 +1,8 @@
+includes:
+  - configs/tsc/dqn_graph_lane_max_reward_xuancheng_0403h20.yml
+
+# Paper-aligned local message passing plus a shared discrete-phase Q scorer.
+# Observation, reward and all DQN training settings remain identical to the
+# strict matched graph and flat lane-max baselines.
+model:
+  name: dqn_graph_lane_max_reward_phase_equivariant

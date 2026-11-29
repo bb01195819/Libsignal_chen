@@ -146,6 +146,19 @@ class Metrics(object):
         :return: current throughput
         '''
         return self.world.get_cur_throughput()
+
+    def legacy_throughput(self):
+        """Former lane-disappearance throughput, if supplied by the world."""
+        if hasattr(self.world, 'get_legacy_throughput'):
+            return self.world.get_legacy_throughput()
+        return self.throughput()
+
+    def completion(self):
+        """Return ``(completed, eligible, rate)`` for the current timestep."""
+        if hasattr(self.world, 'get_completion_stats'):
+            return self.world.get_completion_stats()
+        throughput = self.throughput()
+        return throughput, 0, 0.0
     
     def real_average_travel_time(self):
         '''

@@ -1,0 +1,29 @@
+{
+  "networks": [
+    {
+      "network_id": "xuancheng_0403h00_v2",
+      "sim_config": "configs/sim/cityflow_xuancheng_eval_0403h00_signal_legal_v2.cfg",
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0406h03_v2",
+      "sim_config": "configs/sim/cityflow_xuancheng_eval_0406h03_signal_legal_v2.cfg",
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0405h05_v2",
+      "sim_config": "configs/sim/cityflow_xuancheng_eval_0405h05_signal_legal_v2.cfg",
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0407h10_v2",
+      "sim_config": "configs/sim/cityflow_xuancheng_eval_0407h10_signal_legal_v2.cfg",
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0404h07_v2",
+      "sim_config": "configs/sim/cityflow_xuancheng_eval_0404h07_signal_legal_v2.cfg",
+      "expected_intersections": 119
+    }
+  ]
+}

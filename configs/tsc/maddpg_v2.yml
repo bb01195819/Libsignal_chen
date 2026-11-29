@@ -68,5 +68,5 @@ traffic:
   IF_GUI: True
   DEBUG: False
   INTERVAL: 1
-  SAVEREPLAY: True
+  SAVEREPLAY: False
   RLTRAFFICLIGHT: True

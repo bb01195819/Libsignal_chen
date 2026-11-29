@@ -1,0 +1,31 @@
+flow,flow_label,demand,family,family_label,simulator_seed,travel_time_s,queue,delay,throughput,legacy_throughput,completion_pct,mean_reward,source
+0403h00,4/3 00:00,2694,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),0,1179.5798,5.8189,0.118,1329,2287,49.33,-1065.7789,data/output_data/tsc/batch/xgdv_equivariant_v2_0403h00_sseed0.log
+0403h00,4/3 00:00,2694,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),1,1175.6518,5.7817,0.1196,1312,2282,48.7,-1077.7997,data/output_data/tsc/batch/xgdv_equivariant_v2_0403h00_sseed1.log
+0403h00,4/3 00:00,2694,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),2,1179.2925,5.8307,0.1218,1311,2284,48.66,-1083.4114,data/output_data/tsc/batch/xgdv_equivariant_v2_0403h00_sseed2.log
+0403h00,4/3 00:00,2694,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),0,532.6318,1.6736,0.0534,2143,2591,79.55,-474.456,data/output_data/tsc/batch/xgdv_phase_equivariant_0403h00_sseed0.log
+0403h00,4/3 00:00,2694,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),1,516.4321,1.6234,0.0539,2173,2603,80.66,-458.6362,data/output_data/tsc/batch/xgdv_phase_equivariant_0403h00_sseed1.log
+0403h00,4/3 00:00,2694,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),2,533.314,1.6884,0.0538,2146,2593,79.66,-476.398,data/output_data/tsc/batch/xgdv_phase_equivariant_0403h00_sseed2.log
+0404h07,4/4 07:00 (unseen),35059,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),0,1222.7126,37.2004,0.3185,7508,21151,21.42,-6943.2285,data/output_data/tsc/batch/xgdv_equivariant_v2_0404h07_sseed0.log
+0404h07,4/4 07:00 (unseen),35059,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),1,1228.168,38.2663,0.3242,7376,21081,21.04,-7163.8213,data/output_data/tsc/batch/xgdv_equivariant_v2_0404h07_sseed1.log
+0404h07,4/4 07:00 (unseen),35059,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),2,1224.4207,37.8426,0.3241,7410,21050,21.14,-7085.4639,data/output_data/tsc/batch/xgdv_equivariant_v2_0404h07_sseed2.log
+0404h07,4/4 07:00 (unseen),35059,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),0,1060.2179,31.2376,0.3186,9978,22800,28.46,-6615.752,data/output_data/tsc/batch/xgdv_phase_equivariant_0404h07_sseed0.log
+0404h07,4/4 07:00 (unseen),35059,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),1,1065.488,31.4637,0.3184,9834,22617,28.05,-6684.6377,data/output_data/tsc/batch/xgdv_phase_equivariant_0404h07_sseed1.log
+0404h07,4/4 07:00 (unseen),35059,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),2,1067.6451,32.3757,0.3207,9933,22870,28.33,-6778.5264,data/output_data/tsc/batch/xgdv_phase_equivariant_0404h07_sseed2.log
+0405h05,4/5 05:00,2947,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),0,828.9749,4.2901,0.1118,1386,2454,47.03,-744.7766,data/output_data/tsc/batch/xgdv_equivariant_v2_0405h05_sseed0.log
+0405h05,4/5 05:00,2947,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),1,828.3641,4.2627,0.1068,1390,2459,47.17,-738.8886,data/output_data/tsc/batch/xgdv_equivariant_v2_0405h05_sseed1.log
+0405h05,4/5 05:00,2947,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),2,826.038,4.2687,0.1092,1383,2453,46.93,-739.8624,data/output_data/tsc/batch/xgdv_equivariant_v2_0405h05_sseed2.log
+0405h05,4/5 05:00,2947,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),0,434.5677,1.207,0.0474,2204,2805,74.79,-323.0956,data/output_data/tsc/batch/xgdv_phase_equivariant_0405h05_sseed0.log
+0405h05,4/5 05:00,2947,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),1,435.5898,1.2176,0.0467,2203,2808,74.75,-323.6133,data/output_data/tsc/batch/xgdv_phase_equivariant_0405h05_sseed1.log
+0405h05,4/5 05:00,2947,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),2,434.4961,1.2047,0.0468,2203,2804,74.75,-322.6527,data/output_data/tsc/batch/xgdv_phase_equivariant_0405h05_sseed2.log
+0406h03,4/6 03:00,981,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),0,963.3894,1.7601,0.0731,468,831,47.71,-309.4746,data/output_data/tsc/batch/xgdv_equivariant_v2_0406h03_sseed0.log
+0406h03,4/6 03:00,981,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),1,977.7839,1.7929,0.0697,460,823,46.89,-313.6663,data/output_data/tsc/batch/xgdv_equivariant_v2_0406h03_sseed1.log
+0406h03,4/6 03:00,981,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),2,967.9582,1.7523,0.0687,465,827,47.4,-311.0978,data/output_data/tsc/batch/xgdv_equivariant_v2_0406h03_sseed2.log
+0406h03,4/6 03:00,981,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),0,446.9378,0.457,0.0272,798,960,81.35,-118.4961,data/output_data/tsc/batch/xgdv_phase_equivariant_0406h03_sseed0.log
+0406h03,4/6 03:00,981,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),1,449.7197,0.4609,0.0272,797,961,81.24,-118.3781,data/output_data/tsc/batch/xgdv_phase_equivariant_0406h03_sseed1.log
+0406h03,4/6 03:00,981,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),2,449.4567,0.4585,0.0276,800,963,81.55,-118.3969,data/output_data/tsc/batch/xgdv_phase_equivariant_0406h03_sseed2.log
+0407h10,4/7 10:00,16890,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),0,1127.2342,20.6808,0.2069,6073,12960,35.96,-3633.3872,data/output_data/tsc/batch/xgdv_equivariant_v2_0407h10_sseed0.log
+0407h10,4/7 10:00,16890,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),1,1117.3954,21.3613,0.2089,6192,13137,36.66,-3739.5322,data/output_data/tsc/batch/xgdv_equivariant_v2_0407h10_sseed1.log
+0407h10,4/7 10:00,16890,equivariant_v2,Graph Lane-Max DQN (Equivariant v2),2,1121.5279,20.8304,0.2046,6150,12975,36.41,-3654.6108,data/output_data/tsc/batch/xgdv_equivariant_v2_0407h10_sseed2.log
+0407h10,4/7 10:00,16890,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),0,710.4403,10.8667,0.1583,10064,15054,59.59,-2429.5837,data/output_data/tsc/batch/xgdv_phase_equivariant_0407h10_sseed0.log
+0407h10,4/7 10:00,16890,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),1,685.2824,10.0478,0.1553,10388,15150,61.5,-2301.9487,data/output_data/tsc/batch/xgdv_phase_equivariant_0407h10_sseed1.log
+0407h10,4/7 10:00,16890,phase_equivariant,Graph Lane-Max DQN (Phase-Equivariant),2,714.6218,10.6269,0.1567,10076,15090,59.66,-2384.9087,data/output_data/tsc/batch/xgdv_phase_equivariant_0407h10_sseed2.log

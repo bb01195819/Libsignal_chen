@@ -1,0 +1,6 @@
+includes:
+  - configs/tsc/ppo_xuancheng_ablation_s1_lane_max.yml
+
+# Stage 2 = stage 1 + lane counts divided by physical lane capacity.
+model:
+  normalize_lane_count: true

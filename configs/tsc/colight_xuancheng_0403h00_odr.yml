@@ -1,0 +1,12 @@
+includes:
+  - configs/tsc/colight.yml
+
+world:
+  saveReplay: false
+
+trainer:
+  episodes: 200
+  test_when_train: true
+
+model:
+  test_model: true

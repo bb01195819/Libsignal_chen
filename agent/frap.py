@@ -11,6 +11,7 @@ import gym
 from generator import LaneVehicleGenerator, IntersectionPhaseGenerator, IntersectionVehicleGenerator
 from torch.nn.utils import clip_grad_norm_
 from agent import utils
+from agent.phase_features import build_phase_lane_pairs, phase_feature
 
 
 @Registry.register_model('frap')
@@ -60,9 +61,30 @@ class FRAP_DQNAgent(RLAgent):
                                                      negative=False)
 
         map_name = self.dic_traffic_env_conf.param['network']
+        signal_conf = self.dic_traffic_env_conf.param['signal_config'][map_name]
+        self.auto_phase_features = signal_conf.get('auto_phase_features', False)
+
+        # Xuancheng contains heterogeneous junctions (2--8 green phases and
+        # differing lane counts).  In this mode each real phase receives two
+        # demand features derived from its released incoming lanes.
+        if self.auto_phase_features:
+            self.phase_lane_pairs = build_phase_lane_pairs(self.inter_obj, self.ob_generator)
+            self.phase_pairs = [[2 * i, 2 * i + 1] for i in range(len(self.phase_lane_pairs))]
+            self.valid_acts = None
+            self.ob_order = None
+            self.comp_mask = self.relation()
+            self.num_phases = len(self.phase_pairs)
+            self.num_actions = len(self.phase_pairs)
+            self.model = self._build_model()
+            self.target_model = self._build_model()
+            self.update_target_network()
+            self.optimizer = torch.optim.Adam(
+                self.model.parameters(), lr=self.learning_rate, eps=1e-7)
+            self.criterion = nn.MSELoss(reduction='mean')
+            return
 
         # set valid action
-        all_valid_acts = self.dic_traffic_env_conf.param['signal_config'][map_name]['valid_acts']
+        all_valid_acts = signal_conf['valid_acts']
         if all_valid_acts is None:
             self.valid_acts = None
         else:
@@ -76,12 +98,12 @@ class FRAP_DQNAgent(RLAgent):
             self.valid_acts = all_valid_acts[self.inter_name]
         
         self.ob_order = None
-        if 'lane_order' in self.dic_traffic_env_conf.param['signal_config'][map_name].keys():
-            self.ob_order = self.dic_traffic_env_conf.param['signal_config'][map_name]['lane_order'][self.inter_name]
+        if 'lane_order' in signal_conf.keys():
+            self.ob_order = signal_conf['lane_order'][self.inter_name]
         
         # set phase_pairs
         self.phase_pairs = []
-        all_phase_pairs = self.dic_traffic_env_conf.param['signal_config'][map_name]['phase_pairs']
+        all_phase_pairs = signal_conf['phase_pairs']
         if self.valid_acts:
             for idx in self.valid_acts:
                 self.phase_pairs.append([self.ob_order[x] for x in all_phase_pairs[idx]])
@@ -171,6 +193,8 @@ class FRAP_DQNAgent(RLAgent):
         '''
         x_obs = []  # lane_nums
         tmp = self.ob_generator.generate()
+        if self.auto_phase_features:
+            return [phase_feature(tmp, self.phase_lane_pairs)]
         if self.ob_order != None:
             tt = []
             for i in range(12):
@@ -349,11 +373,15 @@ class FRAP_DQNAgent(RLAgent):
         :param e: specified episode
         :return: None
         '''
-        model_name = os.path.join(
-            Registry.mapping['logger_mapping']['path'].path, 'model', f'{e}_{self.rank}.pt')
-        self.model = FRAP(self.dic_agent_conf, self.dic_phase_expansion, self.num_actions, self.phase_pairs, self.comp_mask)
+        load_dir = Registry.mapping['model_mapping']['setting'].param.get('load_dir')
+        if load_dir:
+            model_name = os.path.join(load_dir, f'{e}_{self.rank}.pt')
+        else:
+            model_name = os.path.join(
+                Registry.mapping['logger_mapping']['path'].path, 'model', f'{e}_{self.rank}.pt')
+        self.model = self._build_model()
         self.model.load_state_dict(torch.load(model_name))
-        self.target_model = FRAP(self.dic_agent_conf, self.dic_phase_expansion, self.num_actions, self.phase_pairs, self.comp_mask)
+        self.target_model = self._build_model()
         self.target_model.load_state_dict(torch.load(model_name))
 
     def save_model(self, e):

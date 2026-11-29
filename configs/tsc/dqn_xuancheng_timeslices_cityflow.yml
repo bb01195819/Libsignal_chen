@@ -1,0 +1,15 @@
+includes:
+  - configs/tsc/dqn.yml
+
+world:
+  train_flow_files:
+    - raw_data/xuancheng/flow_2023_04_04_hour07_cityflow_valid.json
+    - raw_data/xuancheng/flow_2023_04_02_hour15_cityflow_valid.json
+    - raw_data/xuancheng/flow_2023_04_03_hour07_cityflow_valid.json
+  test_flow_file: raw_data/xuancheng/flow_2023_04_07_hour15_cityflow_valid.json
+
+trainer:
+  test_when_train: true
+
+model:
+  test_model: true

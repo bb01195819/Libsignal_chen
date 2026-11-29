@@ -1,0 +1,10 @@
+flow	model	completion_pct	travel_time_s
+4/6 03:00	Matched graph-DQN seed 0	63.470000	751.231733
+4/6 03:00	Flat lane-max DQN seed 0	90.756667	308.117567
+4/6 03:00	Multi-flow lane-max DQN seed 0	89.873333	328.544667
+4/7 10:00	Matched graph-DQN seed 0	26.126667	1245.043800
+4/7 10:00	Flat lane-max DQN seed 0	79.896667	425.535233
+4/7 10:00	Multi-flow lane-max DQN seed 0	83.626667	390.331233
+4/4 07:00	Matched graph-DQN seed 0	14.316667	1321.761500
+4/4 07:00	Flat lane-max DQN seed 0	32.533333	975.172100
+4/4 07:00	Multi-flow lane-max DQN seed 0	37.243333	922.595667

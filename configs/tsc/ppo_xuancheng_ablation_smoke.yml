@@ -1,0 +1,16 @@
+includes:
+  - configs/tsc/ppo_xuancheng_ablation_s4_tuned.yml
+
+trainer:
+  episodes: 1
+  steps: 20
+  test_steps: 20
+  buffer_size: 2
+  test_when_train: true
+
+model:
+  update_interval: 2
+  batch_size: 2
+
+logger:
+  save_rate: 1

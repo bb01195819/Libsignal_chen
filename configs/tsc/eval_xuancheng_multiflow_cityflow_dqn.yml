@@ -1,0 +1,13 @@
+includes:
+  - configs/tsc/dqn.yml
+
+# Held-out evaluation only: 2023-04-07 15:00 is not one of the rotating
+# training demands.
+world:
+  saveReplay: false
+  test_flow_file: raw_data/xuancheng/flow_2023_04_07_hour15_cityflow_od_repaired.json
+
+model:
+  train_model: false
+  test_model: true
+  load_model: true

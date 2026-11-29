@@ -1,0 +1,27 @@
+includes:
+  - configs/tsc/dqn_spillback_xuancheng_0403h00_odr.yml
+
+world:
+  saveReplay: true
+  replay_final_only: true
+
+trainer:
+  episodes: 200
+  test_when_train: true
+
+model:
+  name: dqn_spillback_guard
+  train_model: true
+  test_model: true
+  # Final replay must use the saved episode-200 checkpoint.
+  load_model: true
+  spillback_release_threshold: 0.70
+  # Each direct incoming lane is evaluated independently. The worst lane is
+  # used and the added reward penalty is capped at 10.
+  spillback_penalty_cap: 10
+  guard_max_red_seconds: 120
+  # Short approaches can hide their queue behind an upstream uncontrolled
+  # merge. Feeder lanes are observation context only: they do not extend the
+  # local reward and use the same 120-second red limit as every other movement.
+  guard_upstream_context_max_road_length: 120
+  guard_min_green_seconds: 10

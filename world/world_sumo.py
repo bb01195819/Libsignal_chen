@@ -376,6 +376,7 @@ class World(object):
             raise Exception('NOT IMPORTED YET')
         with open(sumo_config) as f:
             sumo_dict = json.load(f)
+        self.sumo_dir = sumo_dict['dir']
         if sumo_dict['gui'] == "True" or sumo_dict['gui'] == True:
             sumo_cmd = [sumolib.checkBinary('sumo-gui')]
         else:
@@ -387,8 +388,13 @@ class World(object):
         else:
             sumo_cmd += ['-c', os.path.join(sumo_dict['dir'], sumo_dict['combined_file']),
                          '--no-warnings', str(sumo_dict['no_warning'])]
+        # SUMO does not consume the JSON ``seed`` field by itself. Forward it
+        # explicitly so repeated experiments actually use distinct simulator
+        # random streams while the DQN seed can remain fixed.
+        sumo_cmd += ['--seed', str(sumo_dict.get('seed', 0))]
         self.net = os.path.join(sumo_dict['dir'], sumo_dict['roadnetFile'])
         self.route = os.path.join(sumo_dict['dir'], sumo_dict['flowFile'])
+        self.planned_depart_times = self._load_planned_depart_times(self.route)
         self.sumo_cmd = sumo_cmd
         self.warning = sumo_dict['no_warning']
         print("building world...")
@@ -440,6 +446,7 @@ class World(object):
         self.run = 0
         self.inside_vehicles = dict()
         self.vehicles = dict()
+        self.vehicle_arrival_times = dict()
         for intsec in self.intersections:
             intsec.observe(self.step_length, self.max_distance)
         if self.interface_flag:
@@ -484,6 +491,39 @@ class World(object):
 
         # get in_lanes and out_lanes
         self.in_lanes, self.out_lanes = self.get_in_out_lanes()
+
+    def switch_flow(self, flow_file):
+        """Select the route file that the next reset will load."""
+        if '-r' not in self.sumo_cmd:
+            raise ValueError("SUMO flow rotation requires roadnetFile/flowFile config, not combined_file")
+        route = os.path.join(self.sumo_dir, flow_file)
+        route_index = self.sumo_cmd.index('-r') + 1
+        self.sumo_cmd[route_index] = route
+        self.route = route
+        self.planned_depart_times = self._load_planned_depart_times(route)
+
+    @staticmethod
+    def _load_planned_depart_times(route_file):
+        """Load each vehicle's scheduled departure time from a SUMO route file.
+
+        SUMO's ``depart`` value is the demand-side equivalent of CityFlow's
+        flow ``startTime``.  Keeping it separately is important because SUMO's
+        actual departure time is delayed when a vehicle cannot enter a full
+        source lane.
+        """
+        root = ET.parse(route_file).getroot()
+        departures = {}
+        for vehicle in root.iter('vehicle'):
+            depart = vehicle.get('depart')
+            if depart is None:
+                continue
+            try:
+                departures[vehicle.attrib['id']] = float(depart)
+            except ValueError:
+                # SUMO also permits keywords such as "triggered". They do not
+                # define a comparable scheduled time, so exclude them.
+                continue
+        return departures
 
     def generate_valid_phase(self):
         '''
@@ -549,6 +589,7 @@ class World(object):
         exiting_v = self.eng.simulation.getArrivedIDList()
         for v in exiting_v:
             self.vehicles.update({v: self.get_current_time() - self.inside_vehicles[v]})
+            self.vehicle_arrival_times[v] = self.get_current_time()
         self._update_infos()
         self.vehicle_trajectory, self.vehicle_maxspeed = self.get_vehicle_trajectory()
         self.run += 1
@@ -570,6 +611,7 @@ class World(object):
         self.run = 0
         self.vehicles = dict()
         self.inside_vehicles = dict()
+        self.vehicle_arrival_times = dict()
         # TODO: check when to close traci
         if self.interface_flag:
             libsumo.start(self.sumo_cmd)
@@ -785,8 +827,22 @@ class World(object):
         :param: None
         :return tvg_time: average travel time of all vehicles
         '''
-        tvg_time = self.get_vehicles()
-        return tvg_time
+        # Use the same demand-based clock as CityFlow: scheduled departure to
+        # arrival. Vehicles scheduled by the current simulation time are all
+        # included. For vehicles still driving or blocked outside the network,
+        # current time is used as a right-censored arrival time. This prevents
+        # congestion from making the metric look artificially good by delaying
+        # insertion or by leaving difficult trips unfinished.
+        current_time = self.get_current_time()
+        total_time = 0.0
+        count = 0
+        for vehicle, planned_depart in self.planned_depart_times.items():
+            if planned_depart > current_time:
+                continue
+            end_time = self.vehicle_arrival_times.get(vehicle, current_time)
+            total_time += max(0.0, end_time - planned_depart)
+            count += 1
+        return total_time / count if count else 0.0
 
     def get_lane_vehicles(self):
         '''
@@ -871,6 +927,20 @@ class World(object):
         # TODO: check if only trach left cars
         return throughput
 
+    def get_completion_stats(self):
+        """Return completed trips, eligible demand, and completion rate.
+
+        A vehicle becomes eligible at its scheduled ``depart`` time, not when
+        SUMO eventually manages to insert it into the first lane.  This keeps
+        vehicles blocked outside the network in the denominator.
+        """
+        current_time = self.get_current_time()
+        eligible = [vehicle for vehicle, depart in self.planned_depart_times.items()
+                    if depart <= current_time]
+        completed = sum(vehicle in self.vehicles for vehicle in eligible)
+        rate = completed / len(eligible) if eligible else 0.0
+        return completed, len(eligible), rate
+
     def get_vehicle_lane(self):
         '''
         get_vehicle_lane
@@ -948,6 +1018,3 @@ class World(object):
             count += 1
         avg_delay = avg_delay / count
         return avg_delay
-
-
-

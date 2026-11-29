@@ -1,0 +1,5 @@
+includes:
+  - configs/tsc/eval_dqn_lane_max_reward_xuancheng.yml
+
+trainer:
+  test_steps: 10

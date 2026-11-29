@@ -1,0 +1,18 @@
+includes:
+  - configs/tsc/dqn_graph_lane_max_reward_equivariant_v3_xuancheng_0403_24h.yml
+
+# Match the first local-node-updates training run.
+trainer:
+  test_when_train: false
+  pilot_diagnostics: false
+  pilot_queue_head_diagnostics: false
+  pilot_phase_diagnostics: false
+
+model:
+  graph_v3_local_node_updates: true
+  train_model: true
+  test_model: false
+  load_model: false
+
+logger:
+  save_rate: 200

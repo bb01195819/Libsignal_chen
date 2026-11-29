@@ -1,0 +1,13 @@
+includes:
+  - configs/tsc/dqn_xuancheng_multiflow.yml
+
+# Never used in the training rotation.  It replaces the normal same-flow test
+# at the end of every training episode.
+world:
+  test_flow_file: raw_data/xuancheng/flow_2023_04_05_first_hour_cityflow_valid.json
+
+trainer:
+  test_when_train: true
+
+model:
+  test_model: true

@@ -1,0 +1,11 @@
+includes:
+  - configs/tsc/dqn_xuancheng_timeslices_cityflow_0406.yml
+
+# Used with --eval_model_dir and --eval_episode for one held-out evaluation.
+world:
+  saveReplay: true
+
+model:
+  train_model: false
+  test_model: true
+  load_model: true

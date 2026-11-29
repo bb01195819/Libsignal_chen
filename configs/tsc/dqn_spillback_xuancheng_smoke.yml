@@ -1,0 +1,10 @@
+includes:
+  - configs/tsc/dqn_spillback_xuancheng_multiflow.yml
+
+trainer:
+  episodes: 1
+  steps: 60
+  test_when_train: false
+
+model:
+  test_model: false

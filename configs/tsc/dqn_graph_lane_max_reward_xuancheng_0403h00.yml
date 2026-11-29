@@ -1,0 +1,18 @@
+includes:
+  - configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml
+
+# Strict graph-encoder ablation.  It receives the same incoming lane-count and
+# phase observation as dqn_lane_max_reward; only the encoder is graph based.
+world:
+  saveReplay: false
+
+trainer:
+  episodes: 200
+  test_when_train: false
+
+model:
+  name: dqn_graph_lane_max_reward
+  train_model: true
+  test_model: true
+  graph_message_passing_layers: 2
+  graph_hidden_dim_max: 64

@@ -1,0 +1,7 @@
+includes:
+  - configs/tsc/dqn_flat_lane_max_neighbor_comm_xuancheng_0403h20.yml
+
+# Single-flow h07 experiment. The launcher supplies the h07 signal-legal-v2
+# flow explicitly so the resulting run remains directly comparable with the
+# existing flat Lane-Max h07 seed-0 checkpoint.
+

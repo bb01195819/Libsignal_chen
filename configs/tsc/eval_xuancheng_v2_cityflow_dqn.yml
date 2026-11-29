@@ -1,0 +1,12 @@
+includes:
+  - configs/tsc/dqn.yml
+
+# Each cityflow_xuancheng[_simseedN] config supplies the same 2023-04-03
+# first-hour demand; this file is evaluation-only.
+world:
+  saveReplay: false
+
+model:
+  train_model: false
+  test_model: true
+  load_model: true

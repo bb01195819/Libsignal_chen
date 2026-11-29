@@ -1,0 +1,25 @@
+includes:
+  - configs/tsc/dqn.yml
+
+world:
+  saveReplay: false
+
+trainer:
+  episodes: 200
+  test_when_train: true
+
+model:
+  test_model: true
+  lane_full_threshold: 0.85
+  lane_release_threshold: 0.70
+  lane_queue_threshold: 10
+  lane_grace_seconds: 30
+  lane_duration_scale: 60
+  lane_penalty_weight: 4
+  lane_penalty_cap: 10
+  lane_vehicle_spacing: 7.5
+  guard_max_red_seconds: 120
+  guard_min_green_seconds: 10
+  guard_max_clear_seconds: 30
+  downstream_full_threshold: 0.85
+  upstream_context_max_road_length: 120

@@ -1,0 +1,9 @@
+includes:
+  - configs/tsc/mplight_xuancheng_0403h00.yml
+
+trainer:
+  episodes: 1
+  test_when_train: false
+
+logger:
+  save_model: false

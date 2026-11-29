@@ -1,0 +1,15 @@
+includes:
+  - configs/tsc/frap.yml
+
+# See mplight_xuancheng_0403h00.yml for the heterogeneous signal adapter.
+world:
+  saveReplay: false
+  signal_config:
+    xuancheng: {auto_phase_features: true}
+
+trainer:
+  episodes: 200
+  test_when_train: true
+
+model:
+  test_model: true

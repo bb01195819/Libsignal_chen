@@ -1,0 +1,16 @@
+includes:
+  - configs/tsc/mplight.yml
+
+# Heterogeneous Xuancheng adapter: phase demand features are constructed from
+# CityFlow's actual released lanes, rather than assuming a 12-movement grid.
+world:
+  saveReplay: false
+  signal_config:
+    xuancheng: {auto_phase_features: true}
+
+trainer:
+  episodes: 200
+  test_when_train: true
+
+model:
+  test_model: true

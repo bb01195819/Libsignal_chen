@@ -1,0 +1,15 @@
+includes:
+  - configs/tsc/base.yml
+
+# Same held-out demand as the DQN evaluation; no model is loaded or trained.
+world:
+  saveReplay: false
+  test_flow_file: raw_data/xuancheng/flow_2023_04_07_hour15_cityflow_od_repaired.json
+
+model:
+  train_model: false
+  test_model: true
+  load_model: false
+  # Required respectively by MaxPressure and FixedTime.
+  t_min: 10
+  t_fixed: 30

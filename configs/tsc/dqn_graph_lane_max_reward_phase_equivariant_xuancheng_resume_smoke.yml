@@ -1,0 +1,14 @@
+includes:
+  - configs/tsc/dqn_graph_lane_max_reward_phase_equivariant_xuancheng_resume100.yml
+
+trainer:
+  episodes: 102
+  steps: 30
+  test_steps: 30
+  learning_start: 1
+  update_model_rate: 1
+  update_target_rate: 1
+  test_when_train: false
+
+model:
+  batch_size: 1

@@ -1,0 +1,13 @@
+includes:
+  - configs/tsc/base.yml
+
+world:
+  test_flow_file: raw_data/xuancheng/sumo_converted/0407_h15_odr/xuancheng_0407_h15_odr_repaired.rou.xml
+
+model:
+  train_model: false
+  test_model: true
+  load_model: false
+  # Required respectively by MaxPressure and FixedTime.
+  t_min: 10
+  t_fixed: 30

@@ -88,6 +88,15 @@ class DQNAgent(RLAgent):
                                                           targets=["cur_phase"], negative=False)
         self.reward_generator = LaneVehicleGenerator(self.world, inter_obj, ["lane_waiting_count"],
                                                      in_only=True, average='all', negative=True)
+        reset_input_length = self.ob_generator.ob_length
+        if self.phase:
+            reset_input_length += self.action_space.n if self.one_hot else 1
+        if reset_input_length != self.ob_length:
+            raise ValueError(
+                f"DQN observation shape changed at intersection {self.id}: "
+                f"model expects {self.ob_length}, reset produced {reset_input_length}; "
+                f"incoming roads={inter_obj.in_roads}"
+            )
         self.queue = LaneVehicleGenerator(self.world, inter_obj,
                                                      ["lane_waiting_count"], in_only=True,
                                                      negative=False)
@@ -155,6 +164,13 @@ class DQNAgent(RLAgent):
                 feature = np.concatenate([ob, phase], axis=1)
         else:
             feature = ob
+        if feature.shape[1] != self.ob_length:
+            raise ValueError(
+                f"DQN feature shape mismatch at intersection {self.id}: "
+                f"model expects {self.ob_length}, got {feature.shape[1]}, "
+                f"observation shape={ob.shape}, phase shape={phase.shape}, "
+                f"action count={self.action_space.n}"
+            )
         observation = torch.tensor(feature, dtype=torch.float32)
         # TODO: no need to calculate gradient when interacting with environment
         actions = self.model(observation, train=False)
@@ -271,8 +287,12 @@ class DQNAgent(RLAgent):
         :param e: specified episode
         :return: None
         '''
-        model_name = os.path.join(Registry.mapping['logger_mapping']['path'].path,
-                                  'model', f'{e}_{self.rank}.pt')
+        load_dir = Registry.mapping['model_mapping']['setting'].param.get('load_dir')
+        if load_dir:
+            model_name = os.path.join(load_dir, f'{e}_{self.rank}.pt')
+        else:
+            model_name = os.path.join(Registry.mapping['logger_mapping']['path'].path,
+                                      'model', f'{e}_{self.rank}.pt')
         self.model = self._build_model()
         self.model.load_state_dict(torch.load(model_name))
         self.target_model = self._build_model()

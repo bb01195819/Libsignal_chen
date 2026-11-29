@@ -36,6 +36,9 @@ class MaxPressureAgent(BaseAgent):
         
         # the minimum duration of time of one phase
         self.t_min = Registry.mapping['model_mapping']['setting'].param['t_min']
+        self.capacity_aware = Registry.mapping['model_mapping']['setting'].param.get(
+            'pilot_capacity_pressure', False
+        )
 
     def reset(self):
         '''
@@ -120,10 +123,24 @@ class MaxPressureAgent(BaseAgent):
         if self.inter_obj.current_phase_time < self.t_min:
             return self.inter_obj.current_phase
 
+        remaining = None
+        if self.capacity_aware:
+            traffic = self.world.traffic_observation
+            remaining = np.maximum(0, 1 - traffic._vector(lvc) / traffic.capacity)
+            waiting = self.world.get_info('lane_waiting_count')
         max_pressure = None
         action = -1
         for phase_id in range(len(self.inter_obj.phases)):
-            pressure = sum([lvc[start] - lvc[end] for start, end in self.inter_obj.phase_available_lanelinks[phase_id]])
+            pairs = self.inter_obj.phase_available_lanelinks[phase_id]
+            if remaining is None:
+                pressure = sum(lvc[start] - lvc[end] for start, end in pairs)
+            else:
+                best_space_by_start = {}
+                for start, end in pairs:
+                    space = remaining[traffic.index[end]]
+                    best_space_by_start[start] = max(best_space_by_start.get(start, 0), space)
+                pressure = sum(waiting.get(start, 0) * space
+                               for start, space in best_space_by_start.items())
             if max_pressure is None or pressure > max_pressure:
                 action = phase_id
                 max_pressure = pressure

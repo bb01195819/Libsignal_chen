@@ -1,0 +1,10 @@
+includes:
+  - configs/tsc/dqn.yml
+
+world:
+  saveReplay: true
+
+model:
+  train_model: false
+  test_model: true
+  load_model: true

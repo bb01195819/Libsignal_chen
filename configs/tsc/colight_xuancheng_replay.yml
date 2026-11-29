@@ -1,0 +1,9 @@
+includes:
+  - configs/tsc/colight_xuancheng_0403h00_odr.yml
+
+world:
+  saveReplay: true
+
+model:
+  train_model: false
+  test_model: true

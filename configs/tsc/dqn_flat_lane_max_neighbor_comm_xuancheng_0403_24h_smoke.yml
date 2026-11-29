@@ -1,0 +1,18 @@
+includes:
+  - configs/tsc/dqn_flat_lane_max_neighbor_comm_xuancheng_0403_24h_to_0405_peak.yml
+
+trainer:
+  episodes: 2
+  steps: 120
+  test_steps: 120
+  learning_start: 5
+  buffer_size: 100
+  update_target_rate: 5
+  test_when_train: false
+
+logger:
+  save_rate: 1
+
+model:
+  batch_size: 4
+

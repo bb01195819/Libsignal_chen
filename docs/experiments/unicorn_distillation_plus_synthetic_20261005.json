@@ -1,0 +1,617 @@
+{
+  "date": "2026-10-05",
+  "environment": {
+    "python": "3.9",
+    "pytorch": "1.13.0",
+    "device": "cpu",
+    "threads_per_run": 1
+  },
+  "scope": "Synthetic development diagnostics; NOT real RL demonstrations or traffic outcomes.",
+  "note": "Short ablations were explored after the initial full-vs-control result. No independent test set; pressure rule labels favor a pressure-inspired prior. Individual wall-clock figures may be affected by concurrent diagnostics/runs.",
+  "experiments": [
+    {
+      "artifact_directory": "/tmp/libsignal_comm_plus_comparison_20261005_a",
+      "result": {
+        "synthetic": true,
+        "epochs": 8,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "variant_flags": {
+          "communication_v2_equivalent": [
+            "--no-heuristic",
+            "--legacy-communication",
+            "--no-auxiliary-distillation",
+            "--no-lr-schedule"
+          ],
+          "enhanced": []
+        },
+        "rows": [
+          {
+            "variant": "communication_v2_equivalent",
+            "seed": 0,
+            "epochs": 8,
+            "best_epoch": 6,
+            "initial_teacher_kl": 0.10934922269855937,
+            "best_teacher_kl": 0.03394572615313033,
+            "last_teacher_kl": 0.03592400821313883,
+            "best_epoch_agreement": 0.8541666741172473,
+            "elapsed_seconds_including_io": 2.267585472203791,
+            "data_sha256": {
+              "train": "bca388c15bea128a5ec92f2be5bd73faadb90a317e79a5151b42b4a6433722e4",
+              "val": "b824f6f4a2bed98cde197efb95076921c51caf54a7da9d0ac8b7257306bf12a3"
+            }
+          },
+          {
+            "variant": "enhanced",
+            "seed": 0,
+            "epochs": 8,
+            "best_epoch": 8,
+            "initial_teacher_kl": 0.10700109244013827,
+            "best_teacher_kl": 0.0857315119355917,
+            "last_teacher_kl": 0.0857315119355917,
+            "best_epoch_agreement": 0.9166666691501935,
+            "elapsed_seconds_including_io": 2.421697718091309,
+            "data_sha256": {
+              "train": "bca388c15bea128a5ec92f2be5bd73faadb90a317e79a5151b42b4a6433722e4",
+              "val": "b824f6f4a2bed98cde197efb95076921c51caf54a7da9d0ac8b7257306bf12a3"
+            }
+          },
+          {
+            "variant": "enhanced",
+            "seed": 1,
+            "epochs": 8,
+            "best_epoch": 8,
+            "initial_teacher_kl": 0.09096508395547667,
+            "best_teacher_kl": 0.07525931554846466,
+            "last_teacher_kl": 0.07525931554846466,
+            "best_epoch_agreement": 0.8819444489975771,
+            "elapsed_seconds_including_io": 2.436386376619339,
+            "data_sha256": {
+              "train": "8be5c1bc022ffeacc8ec0cdd723143998ec821758a3e9b4f8f931806c78d7d98",
+              "val": "6127526e2aa69f3676ebadb72f37bd8ee52afbe71e35368f7c2917bab5af8790"
+            }
+          },
+          {
+            "variant": "communication_v2_equivalent",
+            "seed": 1,
+            "epochs": 8,
+            "best_epoch": 3,
+            "initial_teacher_kl": 0.09409975951227048,
+            "best_teacher_kl": 0.04002406362754603,
+            "last_teacher_kl": 0.04063291285031785,
+            "best_epoch_agreement": 0.8888888942698638,
+            "elapsed_seconds_including_io": 2.2570556830614805,
+            "data_sha256": {
+              "train": "8be5c1bc022ffeacc8ec0cdd723143998ec821758a3e9b4f8f931806c78d7d98",
+              "val": "6127526e2aa69f3676ebadb72f37bd8ee52afbe71e35368f7c2917bab5af8790"
+            }
+          },
+          {
+            "variant": "communication_v2_equivalent",
+            "seed": 2,
+            "epochs": 8,
+            "best_epoch": 5,
+            "initial_teacher_kl": 0.11295798607170582,
+            "best_teacher_kl": 0.026787127756203212,
+            "last_teacher_kl": 0.026943589158084556,
+            "best_epoch_agreement": 0.8263888979951541,
+            "elapsed_seconds_including_io": 2.3059008000418544,
+            "data_sha256": {
+              "train": "59abf5f535812749062c479bf23cc8f154ba3552f9f9ec23d3ddfb2711fa81ca",
+              "val": "60a54312dcd81285ff7dbbfa8954d22d81025bc78df15077592945a76a4b27a5"
+            }
+          },
+          {
+            "variant": "enhanced",
+            "seed": 2,
+            "epochs": 8,
+            "best_epoch": 8,
+            "initial_teacher_kl": 0.10741262696683407,
+            "best_teacher_kl": 0.0929755576265355,
+            "last_teacher_kl": 0.0929755576265355,
+            "best_epoch_agreement": 0.7847222300867239,
+            "elapsed_seconds_including_io": 2.427398324944079,
+            "data_sha256": {
+              "train": "59abf5f535812749062c479bf23cc8f154ba3552f9f9ec23d3ddfb2711fa81ca",
+              "val": "60a54312dcd81285ff7dbbfa8954d22d81025bc78df15077592945a76a4b27a5"
+            }
+          }
+        ],
+        "aggregates": {
+          "communication_v2_equivalent": {
+            "best_teacher_kl": {
+              "mean": 0.033585639178959854,
+              "population_std": 0.005409951619453171
+            },
+            "last_teacher_kl": {
+              "mean": 0.03450017007384708,
+              "population_std": 0.005678607932281837
+            },
+            "best_epoch_agreement": {
+              "mean": 0.8564814887940885,
+              "population_std": 0.025567963793593614
+            },
+            "elapsed_seconds_including_io": {
+              "mean": 2.2768473184357085,
+              "population_std": 0.020988849578198507
+            }
+          },
+          "enhanced": {
+            "best_teacher_kl": {
+              "mean": 0.08465546170353062,
+              "population_std": 0.007272538365597945
+            },
+            "last_teacher_kl": {
+              "mean": 0.08465546170353062,
+              "population_std": 0.007272538365597945
+            },
+            "best_epoch_agreement": {
+              "mean": 0.8611111160781648,
+              "population_std": 0.055844155590009034
+            },
+            "elapsed_seconds_including_io": {
+              "mean": 2.428494139884909,
+              "population_std": 0.006046474461848344
+            }
+          }
+        },
+        "limitations": [
+          "Rule labels overlap the pressure prior; not unbiased evidence for real RL teachers.",
+          "Validation metrics are development diagnostics, not an untouched test result.",
+          "Equal optimizer steps do not imply equal wall-clock compute.",
+          "No travel time, throughput, safety, or real network generalization was evaluated."
+        ]
+      }
+    },
+    {
+      "artifact_directory": "/tmp/libsignal_comm_plus_ablation_20261005_a",
+      "result": {
+        "synthetic": true,
+        "epochs": 8,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "variant_flags": {
+          "heuristic_only": [
+            "--legacy-communication",
+            "--no-auxiliary-distillation",
+            "--no-lr-schedule"
+          ],
+          "no_rezero": [
+            "--legacy-communication"
+          ],
+          "no_schedule": [
+            "--no-lr-schedule"
+          ],
+          "no_auxiliary": [
+            "--no-auxiliary-distillation"
+          ]
+        },
+        "rows": [
+          {
+            "variant": "heuristic_only",
+            "seed": 0,
+            "epochs": 8,
+            "best_epoch": 6,
+            "initial_teacher_kl": 0.10683287788803378,
+            "best_teacher_kl": 0.02957918196140478,
+            "last_teacher_kl": 0.031000474060419947,
+            "best_epoch_agreement": 0.9236111144224803,
+            "elapsed_seconds_including_io": 2.387103390879929,
+            "data_sha256": {
+              "train": "bca388c15bea128a5ec92f2be5bd73faadb90a317e79a5151b42b4a6433722e4",
+              "val": "b824f6f4a2bed98cde197efb95076921c51caf54a7da9d0ac8b7257306bf12a3"
+            }
+          },
+          {
+            "variant": "no_rezero",
+            "seed": 0,
+            "epochs": 8,
+            "best_epoch": 4,
+            "initial_teacher_kl": 0.10683287788803378,
+            "best_teacher_kl": 0.030418458549926676,
+            "last_teacher_kl": 0.03115910724348699,
+            "best_epoch_agreement": 0.8750000049670537,
+            "elapsed_seconds_including_io": 2.4455308029428124,
+            "data_sha256": {
+              "train": "bca388c15bea128a5ec92f2be5bd73faadb90a317e79a5151b42b4a6433722e4",
+              "val": "b824f6f4a2bed98cde197efb95076921c51caf54a7da9d0ac8b7257306bf12a3"
+            }
+          },
+          {
+            "variant": "no_schedule",
+            "seed": 0,
+            "epochs": 8,
+            "best_epoch": 6,
+            "initial_teacher_kl": 0.10700109244013827,
+            "best_teacher_kl": 0.029101437850234408,
+            "last_teacher_kl": 0.02927151678401666,
+            "best_epoch_agreement": 0.9027777810891469,
+            "elapsed_seconds_including_io": 2.4721316723152995,
+            "data_sha256": {
+              "train": "bca388c15bea128a5ec92f2be5bd73faadb90a317e79a5151b42b4a6433722e4",
+              "val": "b824f6f4a2bed98cde197efb95076921c51caf54a7da9d0ac8b7257306bf12a3"
+            }
+          },
+          {
+            "variant": "no_auxiliary",
+            "seed": 0,
+            "epochs": 8,
+            "best_epoch": 8,
+            "initial_teacher_kl": 0.10700109244013827,
+            "best_teacher_kl": 0.08462208571533361,
+            "last_teacher_kl": 0.08462208571533361,
+            "best_epoch_agreement": 0.9166666691501935,
+            "elapsed_seconds_including_io": 2.3498468911275268,
+            "data_sha256": {
+              "train": "bca388c15bea128a5ec92f2be5bd73faadb90a317e79a5151b42b4a6433722e4",
+              "val": "b824f6f4a2bed98cde197efb95076921c51caf54a7da9d0ac8b7257306bf12a3"
+            }
+          },
+          {
+            "variant": "no_auxiliary",
+            "seed": 1,
+            "epochs": 8,
+            "best_epoch": 8,
+            "initial_teacher_kl": 0.09096508395547667,
+            "best_teacher_kl": 0.07447206360908845,
+            "last_teacher_kl": 0.07447206360908845,
+            "best_epoch_agreement": 0.8819444489975771,
+            "elapsed_seconds_including_io": 2.358146863989532,
+            "data_sha256": {
+              "train": "8be5c1bc022ffeacc8ec0cdd723143998ec821758a3e9b4f8f931806c78d7d98",
+              "val": "6127526e2aa69f3676ebadb72f37bd8ee52afbe71e35368f7c2917bab5af8790"
+            }
+          },
+          {
+            "variant": "no_schedule",
+            "seed": 1,
+            "epochs": 8,
+            "best_epoch": 6,
+            "initial_teacher_kl": 0.09096508395547667,
+            "best_teacher_kl": 0.03955897033544413,
+            "last_teacher_kl": 0.042770500120241195,
+            "best_epoch_agreement": 0.8888888942698638,
+            "elapsed_seconds_including_io": 2.4533899957314134,
+            "data_sha256": {
+              "train": "8be5c1bc022ffeacc8ec0cdd723143998ec821758a3e9b4f8f931806c78d7d98",
+              "val": "6127526e2aa69f3676ebadb72f37bd8ee52afbe71e35368f7c2917bab5af8790"
+            }
+          },
+          {
+            "variant": "no_rezero",
+            "seed": 1,
+            "epochs": 8,
+            "best_epoch": 4,
+            "initial_teacher_kl": 0.09115022708040973,
+            "best_teacher_kl": 0.035039570764638484,
+            "last_teacher_kl": 0.04117278120247647,
+            "best_epoch_agreement": 0.8888888942698638,
+            "elapsed_seconds_including_io": 2.457565266638994,
+            "data_sha256": {
+              "train": "8be5c1bc022ffeacc8ec0cdd723143998ec821758a3e9b4f8f931806c78d7d98",
+              "val": "6127526e2aa69f3676ebadb72f37bd8ee52afbe71e35368f7c2917bab5af8790"
+            }
+          },
+          {
+            "variant": "heuristic_only",
+            "seed": 1,
+            "epochs": 8,
+            "best_epoch": 3,
+            "initial_teacher_kl": 0.09115022708040973,
+            "best_teacher_kl": 0.034926008859959744,
+            "last_teacher_kl": 0.04111387526306014,
+            "best_epoch_agreement": 0.8888888942698638,
+            "elapsed_seconds_including_io": 2.316332367248833,
+            "data_sha256": {
+              "train": "8be5c1bc022ffeacc8ec0cdd723143998ec821758a3e9b4f8f931806c78d7d98",
+              "val": "6127526e2aa69f3676ebadb72f37bd8ee52afbe71e35368f7c2917bab5af8790"
+            }
+          },
+          {
+            "variant": "heuristic_only",
+            "seed": 2,
+            "epochs": 8,
+            "best_epoch": 6,
+            "initial_teacher_kl": 0.10951799045627315,
+            "best_teacher_kl": 0.021491386122458305,
+            "last_teacher_kl": 0.024541919565914817,
+            "best_epoch_agreement": 0.8194444527228674,
+            "elapsed_seconds_including_io": 2.3423913586884737,
+            "data_sha256": {
+              "train": "59abf5f535812749062c479bf23cc8f154ba3552f9f9ec23d3ddfb2711fa81ca",
+              "val": "60a54312dcd81285ff7dbbfa8954d22d81025bc78df15077592945a76a4b27a5"
+            }
+          },
+          {
+            "variant": "no_rezero",
+            "seed": 2,
+            "epochs": 8,
+            "best_epoch": 6,
+            "initial_teacher_kl": 0.10951799045627315,
+            "best_teacher_kl": 0.023697555608426533,
+            "last_teacher_kl": 0.025041609100298956,
+            "best_epoch_agreement": 0.8402777860562007,
+            "elapsed_seconds_including_io": 2.4647102365270257,
+            "data_sha256": {
+              "train": "59abf5f535812749062c479bf23cc8f154ba3552f9f9ec23d3ddfb2711fa81ca",
+              "val": "60a54312dcd81285ff7dbbfa8954d22d81025bc78df15077592945a76a4b27a5"
+            }
+          },
+          {
+            "variant": "no_schedule",
+            "seed": 2,
+            "epochs": 8,
+            "best_epoch": 7,
+            "initial_teacher_kl": 0.10741262696683407,
+            "best_teacher_kl": 0.023365655991559226,
+            "last_teacher_kl": 0.024836457334458828,
+            "best_epoch_agreement": 0.833333340783914,
+            "elapsed_seconds_including_io": 2.5359787810593843,
+            "data_sha256": {
+              "train": "59abf5f535812749062c479bf23cc8f154ba3552f9f9ec23d3ddfb2711fa81ca",
+              "val": "60a54312dcd81285ff7dbbfa8954d22d81025bc78df15077592945a76a4b27a5"
+            }
+          },
+          {
+            "variant": "no_auxiliary",
+            "seed": 2,
+            "epochs": 8,
+            "best_epoch": 8,
+            "initial_teacher_kl": 0.10741262696683407,
+            "best_teacher_kl": 0.09235179789053896,
+            "last_teacher_kl": 0.09235179789053896,
+            "best_epoch_agreement": 0.7847222300867239,
+            "elapsed_seconds_including_io": 2.3853149451315403,
+            "data_sha256": {
+              "train": "59abf5f535812749062c479bf23cc8f154ba3552f9f9ec23d3ddfb2711fa81ca",
+              "val": "60a54312dcd81285ff7dbbfa8954d22d81025bc78df15077592945a76a4b27a5"
+            }
+          }
+        ],
+        "aggregates": {
+          "heuristic_only": {
+            "best_teacher_kl": {
+              "mean": 0.028665525647940945,
+              "population_std": 0.005522580792775355
+            },
+            "last_teacher_kl": {
+              "mean": 0.032218756296464965,
+              "population_std": 0.006820097145546338
+            },
+            "best_epoch_agreement": {
+              "mean": 0.8773148204717371,
+              "population_std": 0.04330621772620159
+            },
+            "elapsed_seconds_including_io": {
+              "mean": 2.348609038939079,
+              "population_std": 0.029224751008033758
+            }
+          },
+          "no_rezero": {
+            "best_teacher_kl": {
+              "mean": 0.0297185283076639,
+              "population_std": 0.004656733741508878
+            },
+            "last_teacher_kl": {
+              "mean": 0.03245783251542081,
+              "population_std": 0.006649245262759136
+            },
+            "best_epoch_agreement": {
+              "mean": 0.8680555617643727,
+              "population_std": 0.020443889535124538
+            },
+            "elapsed_seconds_including_io": {
+              "mean": 2.455935435369611,
+              "population_std": 0.007914330067576024
+            }
+          },
+          "no_schedule": {
+            "best_teacher_kl": {
+              "mean": 0.03067535472574592,
+              "population_std": 0.006703917665973735
+            },
+            "last_teacher_kl": {
+              "mean": 0.032292824746238895,
+              "population_std": 0.007626869126647304
+            },
+            "best_epoch_agreement": {
+              "mean": 0.8750000053809749,
+              "population_std": 0.030003427562560147
+            },
+            "elapsed_seconds_including_io": {
+              "mean": 2.487166816368699,
+              "population_std": 0.03535315670033136
+            }
+          },
+          "no_auxiliary": {
+            "best_teacher_kl": {
+              "mean": 0.08381531573832034,
+              "population_std": 0.007321629274083587
+            },
+            "last_teacher_kl": {
+              "mean": 0.08381531573832034,
+              "population_std": 0.007321629274083587
+            },
+            "best_epoch_agreement": {
+              "mean": 0.8611111160781648,
+              "population_std": 0.055844155590009034
+            },
+            "elapsed_seconds_including_io": {
+              "mean": 2.3644362334161997,
+              "population_std": 0.015147339470387353
+            }
+          }
+        },
+        "limitations": [
+          "Rule labels overlap the pressure prior; not unbiased evidence for real RL teachers.",
+          "Validation metrics are development diagnostics, not an untouched test result.",
+          "Equal optimizer steps do not imply equal wall-clock compute.",
+          "No travel time, throughput, safety, or real network generalization was evaluated."
+        ]
+      }
+    },
+    {
+      "artifact_directory": "/tmp/libsignal_comm_plus_comparison_20261005_long",
+      "result": {
+        "synthetic": true,
+        "epochs": 30,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "variant_flags": {
+          "communication_v2_equivalent": [
+            "--no-heuristic",
+            "--legacy-communication",
+            "--no-auxiliary-distillation",
+            "--no-lr-schedule"
+          ],
+          "enhanced": []
+        },
+        "rows": [
+          {
+            "variant": "communication_v2_equivalent",
+            "seed": 0,
+            "epochs": 30,
+            "best_epoch": 30,
+            "initial_teacher_kl": 0.10934922269855937,
+            "best_teacher_kl": 0.006829853674086432,
+            "last_teacher_kl": 0.006829853674086432,
+            "best_epoch_agreement": 0.9652777786056201,
+            "elapsed_seconds_including_io": 8.487434640526772,
+            "data_sha256": {
+              "train": "bca388c15bea128a5ec92f2be5bd73faadb90a317e79a5151b42b4a6433722e4",
+              "val": "b824f6f4a2bed98cde197efb95076921c51caf54a7da9d0ac8b7257306bf12a3"
+            }
+          },
+          {
+            "variant": "enhanced",
+            "seed": 0,
+            "epochs": 30,
+            "best_epoch": 29,
+            "initial_teacher_kl": 0.10700109244013827,
+            "best_teacher_kl": 0.009340898667384561,
+            "last_teacher_kl": 0.011686461077867232,
+            "best_epoch_agreement": 0.9375000024835269,
+            "elapsed_seconds_including_io": 9.091330295428634,
+            "data_sha256": {
+              "train": "bca388c15bea128a5ec92f2be5bd73faadb90a317e79a5151b42b4a6433722e4",
+              "val": "b824f6f4a2bed98cde197efb95076921c51caf54a7da9d0ac8b7257306bf12a3"
+            }
+          },
+          {
+            "variant": "enhanced",
+            "seed": 1,
+            "epochs": 30,
+            "best_epoch": 30,
+            "initial_teacher_kl": 0.09096508395547667,
+            "best_teacher_kl": 0.01928492761605109,
+            "last_teacher_kl": 0.01928492761605109,
+            "best_epoch_agreement": 0.9305555584530036,
+            "elapsed_seconds_including_io": 9.132857128046453,
+            "data_sha256": {
+              "train": "8be5c1bc022ffeacc8ec0cdd723143998ec821758a3e9b4f8f931806c78d7d98",
+              "val": "6127526e2aa69f3676ebadb72f37bd8ee52afbe71e35368f7c2917bab5af8790"
+            }
+          },
+          {
+            "variant": "communication_v2_equivalent",
+            "seed": 1,
+            "epochs": 30,
+            "best_epoch": 30,
+            "initial_teacher_kl": 0.09409975951227048,
+            "best_teacher_kl": 0.020466940137945738,
+            "last_teacher_kl": 0.020466940137945738,
+            "best_epoch_agreement": 0.9444444465140502,
+            "elapsed_seconds_including_io": 8.320170051418245,
+            "data_sha256": {
+              "train": "8be5c1bc022ffeacc8ec0cdd723143998ec821758a3e9b4f8f931806c78d7d98",
+              "val": "6127526e2aa69f3676ebadb72f37bd8ee52afbe71e35368f7c2917bab5af8790"
+            }
+          },
+          {
+            "variant": "communication_v2_equivalent",
+            "seed": 2,
+            "epochs": 30,
+            "best_epoch": 28,
+            "initial_teacher_kl": 0.11295798607170582,
+            "best_teacher_kl": 0.009019556840939913,
+            "last_teacher_kl": 0.018275646061132043,
+            "best_epoch_agreement": 0.9722222238779068,
+            "elapsed_seconds_including_io": 8.318699422292411,
+            "data_sha256": {
+              "train": "59abf5f535812749062c479bf23cc8f154ba3552f9f9ec23d3ddfb2711fa81ca",
+              "val": "60a54312dcd81285ff7dbbfa8954d22d81025bc78df15077592945a76a4b27a5"
+            }
+          },
+          {
+            "variant": "enhanced",
+            "seed": 2,
+            "epochs": 30,
+            "best_epoch": 17,
+            "initial_teacher_kl": 0.10741262696683407,
+            "best_teacher_kl": 0.01071337826094047,
+            "last_teacher_kl": 0.0118890525191091,
+            "best_epoch_agreement": 0.9583333358168602,
+            "elapsed_seconds_including_io": 8.811115306802094,
+            "data_sha256": {
+              "train": "59abf5f535812749062c479bf23cc8f154ba3552f9f9ec23d3ddfb2711fa81ca",
+              "val": "60a54312dcd81285ff7dbbfa8954d22d81025bc78df15077592945a76a4b27a5"
+            }
+          }
+        ],
+        "aggregates": {
+          "communication_v2_equivalent": {
+            "best_teacher_kl": {
+              "mean": 0.012105450217657361,
+              "population_std": 0.005979664720536603
+            },
+            "last_teacher_kl": {
+              "mean": 0.015190813291054737,
+              "population_std": 0.005979391090526458
+            },
+            "best_epoch_agreement": {
+              "mean": 0.9606481496658591,
+              "population_std": 0.011803285613446804
+            },
+            "elapsed_seconds_including_io": {
+              "mean": 8.375434704745809,
+              "population_std": 0.07919818978870329
+            }
+          },
+          "enhanced": {
+            "best_teacher_kl": {
+              "mean": 0.013113068181458706,
+              "population_std": 0.004399985736261509
+            },
+            "last_teacher_kl": {
+              "mean": 0.014286813737675806,
+              "population_std": 0.003535167848813011
+            },
+            "best_epoch_agreement": {
+              "mean": 0.9421296322511302,
+              "population_std": 0.011803285775800018
+            },
+            "elapsed_seconds_including_io": {
+              "mean": 9.01176757675906,
+              "population_std": 0.14289184613074682
+            }
+          }
+        },
+        "limitations": [
+          "Rule labels overlap the pressure prior; not unbiased evidence for real RL teachers.",
+          "Validation metrics are development diagnostics, not an untouched test result.",
+          "Equal optimizer steps do not imply equal wall-clock compute.",
+          "No travel time, throughput, safety, or real network generalization was evaluated."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+includes:
+  - configs/tsc/dqn.yml
+
+# Single-flow SUMO counterpart of xuancheng_dqn_v2. The route is the repaired
+# 2023-04-03 00:00--01:00 conversion of the CityFlow first-hour demand.
+world:
+  saveReplay: false
+
+trainer:
+  episodes: 200
+  test_when_train: true
+
+model:
+  test_model: true

@@ -1,0 +1,14 @@
+includes:
+  - configs/tsc/dqn_graph_lane_max_reward_equivariant_v3_xuancheng_0403h20.yml
+
+world:
+  saveReplay: false
+
+trainer:
+  test_when_train: false
+  test_steps: 3600
+
+model:
+  train_model: false
+  test_model: true
+  load_model: true

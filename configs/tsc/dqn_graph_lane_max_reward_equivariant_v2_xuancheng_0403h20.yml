@@ -1,0 +1,14 @@
+includes:
+  - configs/tsc/dqn_graph_lane_max_reward_xuancheng_0403h20.yml
+
+# Controlled v2 graph-encoder ablation.  Observation, reward, DQN loss,
+# optimizer, replay, target updates and action space remain inherited from the
+# flat lane-max DQN.  Only the graph representation/readout changes.
+trainer:
+  memory_guard: true
+
+logger:
+  save_rate: 10
+
+model:
+  name: dqn_graph_lane_max_reward_equivariant_v2

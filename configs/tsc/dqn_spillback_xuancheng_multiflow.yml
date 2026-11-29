@@ -1,0 +1,13 @@
+includes:
+  - configs/tsc/dqn_xuancheng_timeslices_cityflow_0406.yml
+
+# DQN architecture and optimiser remain inherited from dqn.yml. Only the
+# reward gains this duration-weighted incoming-road saturation penalty.
+model:
+  spillback_full_threshold: 0.85
+  spillback_grace_seconds: 30.0
+  spillback_duration_scale: 60.0
+  spillback_penalty_weight: 12.0
+  spillback_penalty_cap: 10.0
+  # Estimated capacity = road length / this spacing, per lane.
+  spillback_vehicle_spacing: 7.5

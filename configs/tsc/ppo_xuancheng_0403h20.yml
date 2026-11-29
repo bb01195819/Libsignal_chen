@@ -1,0 +1,45 @@
+includes:
+  - configs/tsc/base.yml
+
+model:
+  name: ppo
+  train_model: true
+  test_model: true
+  load_model: false
+  graphic: false
+  one_hot: true
+  phase: true
+  learning_rate: 0.00025
+  batch_size: 64
+  gamma: 0.95
+  gae_lambda: 0.95
+  clip_eps: 0.1
+  value_coef: 0.5
+  entropy_coef: 0.001
+  ppo_epochs: 4
+  grad_clip: 0.5
+  reward_scale: 0.01
+  update_interval: 360
+
+trainer:
+  thread: 1
+  ngpu: -1
+  learning_start: -1
+  buffer_size: 360
+  steps: 3600
+  test_steps: 3600
+  action_interval: 10
+  episodes: 200
+  update_model_rate: 1
+  update_target_rate: 10
+  test_when_train: true
+
+logger:
+  save_model: true
+  save_rate: 100
+  train_model: true
+  test_model: true
+  load_model: false
+
+world:
+  saveReplay: false

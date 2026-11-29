@@ -1,0 +1,20 @@
+includes:
+  - configs/tsc/dqn.yml
+
+# Uses configs/sim/cityflow_xuancheng_0403h00_odr.cfg:
+# 2023-04-03 00:00--01:00, OD-repaired CityFlow demand.
+world:
+  saveReplay: false
+
+trainer:
+  episodes: 200
+  test_when_train: true
+
+model:
+  test_model: true
+  spillback_full_threshold: 0.85
+  spillback_grace_seconds: 30.0
+  spillback_duration_scale: 60.0
+  spillback_penalty_weight: 12.0
+  spillback_penalty_cap: 10.0
+  spillback_vehicle_spacing: 7.5

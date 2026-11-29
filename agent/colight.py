@@ -33,11 +33,24 @@ class CoLightAgent(RLAgent):
         self.buffer_size = Registry.mapping['trainer_mapping']['setting'].param['buffer_size']
         self.replay_buffer = deque(maxlen=self.buffer_size)
 
-        self.graph = Registry.mapping['world_mapping']['graph_setting'].graph
         self.world = world
         self.sub_agents = len(self.world.intersections)
-        # TODO: support dynamic graph later
-        self.edge_idx = torch.tensor(self.graph['sparse_adj'].T, dtype=torch.long)  # source -> target
+        # The graph helper includes every non-virtual node. Some real-world
+        # CityFlow networks also contain single-phase, non-controllable nodes
+        # excluded from world.intersections. Build a compact agent-only graph.
+        full_graph = Registry.mapping['world_mapping']['graph_setting'].graph
+        controlled_ids = [i.id[3:] if i.id.startswith('GS_') else i.id
+                          for i in self.world.intersections]
+        full_to_local = {full_graph['node_id2idx'][node_id]: idx
+                         for idx, node_id in enumerate(controlled_ids)}
+        compact_edges = [[full_to_local[src], full_to_local[dst]]
+                         for src, dst in full_graph['sparse_adj']
+                         if src in full_to_local and dst in full_to_local]
+        self.graph = dict(full_graph)
+        self.graph['node_id2idx'] = {node_id: idx
+                                     for idx, node_id in enumerate(controlled_ids)}
+        self.graph['sparse_adj'] = np.asarray(compact_edges, dtype=np.int64)
+        self.edge_idx = torch.tensor(self.graph['sparse_adj'].T, dtype=torch.long)
 
         #  model parameters
         self.phase = Registry.mapping['model_mapping']['setting'].param['phase']
@@ -346,8 +359,12 @@ class CoLightAgent(RLAgent):
         self.target_model.load_state_dict(weights)
 
     def load_model(self, e):
-        model_name = os.path.join(Registry.mapping['logger_mapping']['path'].path,
-                                'model', f'{e}_{self.rank}.pt')
+        load_dir = Registry.mapping['model_mapping']['setting'].param.get('load_dir')
+        if load_dir:
+            model_name = os.path.join(load_dir, f'{e}_{self.rank}.pt')
+        else:
+            model_name = os.path.join(Registry.mapping['logger_mapping']['path'].path,
+                                    'model', f'{e}_{self.rank}.pt')
         self.model.load_state_dict(torch.load(model_name))
         self.target_model.load_state_dict(torch.load(model_name))
 
@@ -460,6 +477,8 @@ class Embedding_MLP(nn.Module):
 
 
 class MultiHeadAttModel(MessagePassing):
+    # PyG 2.x generates propagate from this declaration; it must receive node features.
+    # propagate_type: (x: torch.Tensor)
     """
     inputs:
         In_agent [bacth,agents,128]

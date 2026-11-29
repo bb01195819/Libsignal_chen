@@ -1,0 +1,30 @@
+{
+  "description": "CityFlow fixed epoch-200 teachers. Hangzhou and Cologne retain their original DQN teachers; Xuancheng uses the latest completed lane-max-reward seed-2 teacher. No best-teacher ranking.",
+  "networks": [
+    {
+      "network_id": "hz4x4",
+      "sim_config": "configs/sim/cityflow4x4.cfg",
+      "model_config": "configs/tsc/dqn.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn/cityflow4x4/cityflow4x4_dqn_test/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 16
+    },
+    {
+      "network_id": "cologne1",
+      "sim_config": "configs/sim/cityflow_cologne1.cfg",
+      "model_config": "configs/tsc/dqn.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn/cityflow_cologne1/cologne1_dqn/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 1
+    },
+    {
+      "network_id": "xuancheng",
+      "sim_config": "configs/sim/cityflow_xuancheng_lane_reward_seed2.cfg",
+      "flow_file": "raw_data/xuancheng/flow_2023_04_03_first_hour_cityflow_signal_legal.json",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_lane_reward_seed2/xuancheng_dqn_lane_max_reward_0403h00_seed2_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    }
+  ]
+}

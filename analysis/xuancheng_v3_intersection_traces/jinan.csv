@@ -1,0 +1,13 @@
+junction,incoming_lanes,outgoing_lanes,lane_links,controllable_phases,unserved_links,weight_mapping
+intersection_1_1,12,12,36,8,0,undetermined
+intersection_1_2,12,12,36,8,0,undetermined
+intersection_1_3,12,12,36,8,0,undetermined
+intersection_2_1,12,12,36,8,0,undetermined
+intersection_2_2,12,12,36,8,0,undetermined
+intersection_2_3,12,12,36,8,0,undetermined
+intersection_3_1,12,12,36,8,0,undetermined
+intersection_3_2,12,12,36,8,0,undetermined
+intersection_3_3,12,12,36,8,0,undetermined
+intersection_4_1,12,12,36,8,0,undetermined
+intersection_4_2,12,12,36,8,0,undetermined
+intersection_4_3,12,12,36,8,0,undetermined

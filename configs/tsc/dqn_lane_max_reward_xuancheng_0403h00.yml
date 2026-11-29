@@ -1,0 +1,23 @@
+includes:
+  - configs/tsc/dqn.yml
+
+# Controlled ablation of dqn_spillback_guard:
+# keeps only the local worst-lane saturation-duration reward.
+world:
+  saveReplay: false
+
+trainer:
+  episodes: 200
+  test_when_train: true
+
+model:
+  name: dqn_lane_max_reward
+  train_model: true
+  test_model: true
+  spillback_full_threshold: 0.85
+  spillback_release_threshold: 0.70
+  spillback_grace_seconds: 30
+  spillback_duration_scale: 60
+  spillback_penalty_weight: 12
+  spillback_penalty_cap: 10
+  spillback_vehicle_spacing: 7.5

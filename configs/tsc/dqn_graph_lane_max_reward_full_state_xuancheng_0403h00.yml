@@ -1,0 +1,20 @@
+includes:
+  - configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml
+
+# Full paper-style graph state: capacity-normalised occupancy/queue plus
+# movement demand and downstream occupancy.  This is not encoder-only.
+world:
+  saveReplay: false
+
+trainer:
+  episodes: 200
+  test_when_train: false
+
+model:
+  name: dqn_graph_lane_max_reward_full_state
+  train_model: true
+  test_model: true
+  graph_hidden_dim: 64
+  graph_message_passing_layers: 2
+  graph_node_feature_clip: 2.0
+  graph_edge_feature_clip: 2.0

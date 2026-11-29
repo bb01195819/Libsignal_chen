@@ -1,0 +1,16 @@
+includes:
+  - configs/tsc/ppo_xuancheng_0403h20.yml
+
+# Stage 1: PPO with exactly the same lane-max spillback reward term as the
+# lane-max DQN comparison model.
+model:
+  lane_max_reward: true
+  normalize_lane_count: false
+  activation: tanh
+  spillback_full_threshold: 0.85
+  spillback_release_threshold: 0.70
+  spillback_grace_seconds: 30
+  spillback_duration_scale: 60
+  spillback_penalty_weight: 12
+  spillback_penalty_cap: 10
+  spillback_vehicle_spacing: 7.5

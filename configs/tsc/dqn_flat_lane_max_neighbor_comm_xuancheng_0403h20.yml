@@ -1,0 +1,22 @@
+includes:
+  - configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml
+
+# Flat Lane-Max DQN plus synchronized one-hop upstream/downstream summaries.
+# No graph encoder, graph attention, parameter sharing or centralized replay.
+world:
+  saveReplay: false
+
+trainer:
+  episodes: 200
+  test_when_train: false
+  memory_guard: true
+
+logger:
+  save_rate: 10
+
+model:
+  name: dqn_flat_lane_max_neighbor_comm
+  train_model: true
+  test_model: true
+  comm_feature_clip: 2.0
+

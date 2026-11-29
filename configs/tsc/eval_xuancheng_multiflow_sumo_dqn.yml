@@ -1,0 +1,11 @@
+includes:
+  - configs/tsc/dqn.yml
+
+# SUMO counterpart of the held-out 2023-04-07 15:00 demand.
+world:
+  test_flow_file: raw_data/xuancheng/sumo_converted/0407_h15_odr/xuancheng_0407_h15_odr_repaired.rou.xml
+
+model:
+  train_model: false
+  test_model: true
+  load_model: true

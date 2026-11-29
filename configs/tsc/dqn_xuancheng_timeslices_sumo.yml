@@ -1,0 +1,16 @@
+includes:
+  - configs/tsc/dqn.yml
+
+world:
+  train_flow_files:
+    - raw_data/xuancheng/sumo_converted/0404_h07_odr/xuancheng_0404_h07_odr_repaired.rou.xml
+    - raw_data/xuancheng/sumo_converted/0402_h15_odr/xuancheng_0402_h15_odr_repaired.rou.xml
+    - raw_data/xuancheng/sumo_converted/0406_h07_odr/xuancheng_0406_h07_odr_repaired.rou.xml
+  test_flow_file: raw_data/xuancheng/sumo_converted/0407_h15_odr/xuancheng_0407_h15_odr_repaired.rou.xml
+
+trainer:
+  episodes: 200
+  test_when_train: true
+
+model:
+  test_model: true

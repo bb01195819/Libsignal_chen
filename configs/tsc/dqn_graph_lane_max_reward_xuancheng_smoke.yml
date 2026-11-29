@@ -1,0 +1,17 @@
+includes:
+  - configs/tsc/dqn_graph_lane_max_reward_xuancheng_0403h20.yml
+
+# Exercises replay batching, one online update, target update and save/load
+# without consuming the 200-episode experiment budget.
+trainer:
+  episodes: 1
+  steps: 30
+  test_steps: 30
+  learning_start: 1
+  buffer_size: 16
+  update_model_rate: 1
+  update_target_rate: 1
+  test_when_train: false
+
+model:
+  batch_size: 1

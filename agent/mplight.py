@@ -17,6 +17,7 @@ from typing import Any, Sequence
 from pfrl.agents import DQN
 from pfrl.utils.contexts import evaluating
 from agent import utils
+from agent.phase_features import MAX_PHASES, build_phase_lane_pairs, phase_feature
 
 '''MPLight is default set Shared Agent'''
 
@@ -48,13 +49,31 @@ class MPLightAgent(RLAgent):
         self.action_space_list = [gym.spaces.Discrete(len(x.phases)) for x in self.world.intersections]
         # create competition matrix
         map_name = self.dic_traffic_env_conf.param['network']
-        self.phase_pairs = self.dic_traffic_env_conf.param['signal_config'][map_name]['phase_pairs']
+        signal_conf = self.dic_traffic_env_conf.param['signal_config'][map_name]
+        self.auto_phase_features = signal_conf.get('auto_phase_features', False)
+        self.agent_ids = list(self.world.intersection_ids)
+        self.phase_lane_pairs = None
+        if self.auto_phase_features:
+            # MPLight has a single shared network.  Keep its eight output
+            # slots, while exposing only the real local phases of each signal
+            # through valid_acts.  Each slot sees demand from that signal's
+            # own released lanes, so phase ordinal is not confused with a
+            # fixed grid's lane ordering.
+            self.phase_pairs = [[2 * i, 2 * i + 1] for i in range(MAX_PHASES)]
+        else:
+            self.phase_pairs = signal_conf['phase_pairs']
         self.comp_mask = self.relation()
-        self.valid_acts = self.dic_traffic_env_conf.param['signal_config'][map_name]['valid_acts']
+        if self.auto_phase_features:
+            self.valid_acts = {
+                inter.id: {phase: phase for phase in range(len(inter.phases))}
+                for inter in self.world.intersections
+            }
+        else:
+            self.valid_acts = signal_conf['valid_acts']
         self.reverse_valid = None
         self.ob_order = None
-        if 'lane_order' in self.dic_traffic_env_conf.param['signal_config'][map_name].keys():
-            self.ob_order = self.dic_traffic_env_conf.param['signal_config'][map_name]['lane_order']
+        if not self.auto_phase_features and 'lane_order' in signal_conf.keys():
+            self.ob_order = signal_conf['lane_order']
         self.model = None
         self.optimizer = None
         self.num_phases = len(self.phase_pairs)
@@ -81,6 +100,11 @@ class MPLightAgent(RLAgent):
             observation_generators.append((node_idx, tmp_generator))
         sorted(observation_generators, key=lambda x: x[0])  # now generator's order is according to its index in graph
         self.ob_generator = observation_generators
+        if self.auto_phase_features:
+            self.phase_lane_pairs = {
+                generator.I.id: build_phase_lane_pairs(generator.I, generator)
+                for _, generator in self.ob_generator
+            }
 
         #  get reward generator
         rewarding_generators = []
@@ -160,6 +184,11 @@ class MPLightAgent(RLAgent):
             observation_generators.append((node_idx, tmp_generator))
         sorted(observation_generators, key=lambda x: x[0])  # now generator's order is according to its index in graph
         self.ob_generator = observation_generators
+        if self.auto_phase_features:
+            self.phase_lane_pairs = {
+                generator.I.id: build_phase_lane_pairs(generator.I, generator)
+                for _, generator in self.ob_generator
+            }
 
         rewarding_generators = []
         for inter in self.world.intersections:
@@ -238,7 +267,9 @@ class MPLightAgent(RLAgent):
         x_obs = []  # sub_agents * lane_nums,
         for i in range(len(self.ob_generator)):
             tmp = self.ob_generator[i][1].generate()
-            if self.ob_order != None:
+            if self.auto_phase_features:
+                x_obs.append(phase_feature(tmp, self.phase_lane_pairs[self.ob_generator[i][1].I.id]))
+            elif self.ob_order != None:
                 tt = []
                 if self.ob_generator[i][1].I.id[:3] == 'GS_':
                     name = self.ob_generator[i][1].I.id[3:]
@@ -254,7 +285,7 @@ class MPLightAgent(RLAgent):
             else:
                 x_obs.append(tmp)
             
-        if self.ob_order != None:
+        if self.auto_phase_features or self.ob_order != None:
             x_obs = np.array(x_obs, dtype=np.float32)
         return x_obs
 
@@ -359,9 +390,13 @@ class MPLightAgent(RLAgent):
             # TODO debug
             # batch_valid = [self.valid_acts.get(agent_id) for agent_id in ob.keys()]
             # batch_reverse = [self.reverse_valid.get(agent_id) for agent_id in ob.keys()]
-            dic = {index: key for index, key in enumerate(self.ob_order.keys())}
-            batch_valid = [self.valid_acts.get(dic[i]) if dic[i] in self.valid_acts.keys() else self.valid_acts.get('GS_'+dic[i]) for i in range(ob.shape[0])]
-            batch_reverse = [self.reverse_valid.get(dic[i]) if dic[i] in self.reverse_valid.keys() else self.reverse_valid.get('GS_'+dic[i])  for i in range(ob.shape[0])]
+            if self.auto_phase_features:
+                batch_valid = [self.valid_acts[agent_id] for agent_id in self.agent_ids]
+                batch_reverse = [self.reverse_valid[agent_id] for agent_id in self.agent_ids]
+            else:
+                dic = {index: key for index, key in enumerate(self.ob_order.keys())}
+                batch_valid = [self.valid_acts.get(dic[i]) if dic[i] in self.valid_acts.keys() else self.valid_acts.get('GS_'+dic[i]) for i in range(ob.shape[0])]
+                batch_reverse = [self.reverse_valid.get(dic[i]) if dic[i] in self.reverse_valid.keys() else self.reverse_valid.get('GS_'+dic[i])  for i in range(ob.shape[0])]
         batch_acts = self.agents_iner.act(batch_obs,
                                 valid_acts=batch_valid,
                                 reverse_valid=batch_reverse, test=test)
@@ -476,12 +511,20 @@ class MPLightAgent(RLAgent):
         :param e: specified episode
         :return: None
         '''
-        model_name = os.path.join(Registry.mapping['logger_mapping']['path'].path,
-                                  'model', f'{e}_{self.rank}.pt')
+        load_dir = Registry.mapping['model_mapping']['setting'].param.get('load_dir')
+        if load_dir:
+            model_name = os.path.join(load_dir, f'{e}_{self.rank}.pt')
+        else:
+            model_name = os.path.join(Registry.mapping['logger_mapping']['path'].path,
+                                      'model', f'{e}_{self.rank}.pt')
         self.agents_iner = self._build_model()
-        # self.agents_iner.load_state_dict(torch.load(model_name))
-        tmp_dict = {}
-        tmp_dict.load_state_dict(torch.load(model_name))
+        checkpoint = torch.load(model_name, map_location='cpu')
+        # MPLight checkpoints contain both model and optimizer state.  Older
+        # code attempted ``load_state_dict`` on a plain dict, leaving the
+        # evaluator with randomly initialized weights.
+        self.model.load_state_dict(checkpoint['model_state_dict'])
+        if 'optimizer_state_dict' in checkpoint:
+            self.optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
 
     def save_model(self, e):
         '''
@@ -552,7 +595,10 @@ class MPLight_InerAgent(DQN):
         :param test: boolean, decide whether is test process
         :return valid_batch_action: valid action taken by environment in batch form
         '''
-        # self.training = not test
+        # PFRL uses ``self.training`` to choose between epsilon exploration and
+        # greedy actions.  Keep it in sync with LibSignal's explicit test flag;
+        # otherwise standalone evaluation remains stochastic.
+        self.training = not test
         if valid_acts is None: 
             return super(MPLight_InerAgent, self).batch_act(batch_obs)
         with torch.no_grad(), evaluating(self.model):

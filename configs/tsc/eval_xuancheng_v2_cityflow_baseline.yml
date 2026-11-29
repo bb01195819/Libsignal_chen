@@ -1,0 +1,12 @@
+includes:
+  - configs/tsc/base.yml
+
+world:
+  saveReplay: false
+
+model:
+  train_model: false
+  test_model: true
+  load_model: false
+  t_min: 10
+  t_fixed: 30

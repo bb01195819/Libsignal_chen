@@ -1,0 +1,6 @@
+includes:
+  - configs/tsc/dqn_graph_lane_max_reward_full_state_xuancheng_0403h00.yml
+
+# 4/3 h20 has 12,797 vehicles: the selected medium-high single-flow demand.
+world:
+  saveReplay: false

@@ -1,0 +1,11 @@
+includes:
+  - configs/tsc/dqn_spillback_guard_xuancheng_0403h00_odr.yml
+
+trainer:
+  episodes: 2
+  steps: 600
+  test_steps: 600
+  learning_start: 20
+
+model:
+  batch_size: 16

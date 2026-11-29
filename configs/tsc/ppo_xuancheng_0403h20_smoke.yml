@@ -1,0 +1,15 @@
+includes:
+  - configs/tsc/ppo_xuancheng_0403h20.yml
+
+trainer:
+  episodes: 1
+  steps: 20
+  test_steps: 20
+  buffer_size: 2
+  test_when_train: true
+
+model:
+  update_interval: 2
+
+logger:
+  save_rate: 1

@@ -1,0 +1,17 @@
+includes:
+  - configs/tsc/ppo_xuancheng_0403h20.yml
+
+# Long-run replicate of the repaired built-in PPO baseline.  Explicit false
+# values prevent the cumulative ablation switches from leaking into this run.
+trainer:
+  episodes: 2000
+  test_when_train: true
+
+model:
+  lane_max_reward: false
+  normalize_lane_count: false
+  activation: tanh
+
+logger:
+  save_model: true
+  save_rate: 100

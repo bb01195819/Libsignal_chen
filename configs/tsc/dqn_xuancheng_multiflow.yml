@@ -1,0 +1,16 @@
+includes:
+  - configs/tsc/dqn.yml
+
+# Cycle through these three files as episode 0, 1, 2, then repeat.  The held-out
+# 2023-04-05 flow is deliberately absent from this list.
+world:
+  train_flow_files:
+    - raw_data/xuancheng/flow_2023_04_01_hour20_cityflow_valid.json
+    - raw_data/xuancheng/flow_2023_04_02_hour03_cityflow_valid.json
+    - raw_data/xuancheng/flow_2023_04_03_first_hour_cityflow_valid.json
+
+trainer:
+  test_when_train: false
+
+model:
+  test_model: false

@@ -1,0 +1,7 @@
+includes:
+  - configs/tsc/dqn_xuancheng_multiflow.yml
+
+# Log a greedy-policy test after every training episode.  The test flow is the
+# same flow selected for that episode by the multi-flow round-robin schedule.
+trainer:
+  test_when_train: true

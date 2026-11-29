@@ -1,0 +1,109 @@
+{
+  "description": "All directly runnable distinct CityFlow scenarios plus Jinan 3x4, with one completed epoch-200 DQN lane-max-reward teacher each. Xuancheng reuses seed 2; all other scenarios use simulator seed 0.",
+  "networks": [
+    {
+      "network_id": "hz1x1_bc_tyc",
+      "sim_config": "configs/sim/cityflow1x1.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow1x1/hz1x1_bc_tyc_dqn_lane_max_reward_seed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 1
+    },
+    {
+      "network_id": "hz1x1_qc_yn",
+      "sim_config": "configs/sim/cityflow1x1_config2.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow1x1_config2/hz1x1_qc_yn_dqn_lane_max_reward_seed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 1
+    },
+    {
+      "network_id": "hz1x1_kn_hz",
+      "sim_config": "configs/sim/cityflow1x1_config3.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow1x1_config3/hz1x1_kn_hz_dqn_lane_max_reward_seed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 1
+    },
+    {
+      "network_id": "hz1x1_sb_sx",
+      "sim_config": "configs/sim/cityflow1x1_config4.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow1x1_config4/hz1x1_sb_sx_dqn_lane_max_reward_seed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 1
+    },
+    {
+      "network_id": "template1x3",
+      "sim_config": "configs/sim/cityflow1x3.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow1x3/template1x3_dqn_lane_max_reward_seed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 3
+    },
+    {
+      "network_id": "hz4x4",
+      "sim_config": "configs/sim/cityflow4x4.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow4x4/hz4x4_dqn_lane_max_reward_seed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 16
+    },
+    {
+      "network_id": "hz4x4_hetero",
+      "sim_config": "configs/sim/cityflow4x4_hetero.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow4x4_hetero/hz4x4_hetero_dqn_lane_max_reward_seed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 16
+    },
+    {
+      "network_id": "manhattan7x28",
+      "sim_config": "configs/sim/cityflow7x28.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow7x28/manhattan7x28_dqn_lane_max_reward_seed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 196
+    },
+    {
+      "network_id": "cologne1",
+      "sim_config": "configs/sim/cityflow_cologne1.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_cologne1/cologne1_dqn_lane_max_reward_seed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 1
+    },
+    {
+      "network_id": "cologne3",
+      "sim_config": "configs/sim/cityflow_cologne3.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_cologne3/cologne3_dqn_lane_max_reward_seed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 3
+    },
+    {
+      "network_id": "grid4x4",
+      "sim_config": "configs/sim/cityflow_grid4x4.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_grid4x4/grid4x4_dqn_lane_max_reward_seed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 16
+    },
+    {
+      "network_id": "jinan3x4",
+      "sim_config": "configs/sim/cityflow_jinan3x4.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_jinan3x4/jinan3x4_dqn_lane_max_reward_seed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 12
+    },
+    {
+      "network_id": "xuancheng",
+      "sim_config": "configs/sim/cityflow_xuancheng_lane_reward_seed2.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_lane_reward_seed2/xuancheng_dqn_lane_max_reward_0403h00_seed2_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    }
+  ]
+}

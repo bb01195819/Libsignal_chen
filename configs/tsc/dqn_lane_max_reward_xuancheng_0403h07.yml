@@ -1,0 +1,7 @@
+includes:
+  - configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml
+
+# Verified single-flow h07 baseline. The launcher supplies the h07
+# signal-legal-v2 flow and uses a dedicated simulator configuration so no
+# concurrent job can change the CityFlow flow file underneath this run.
+

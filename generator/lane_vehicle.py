@@ -127,7 +127,7 @@ class LaneVehicleGenerator(BaseGenerator):
         elif average == "all":
             size = 1
         self.ob_length = len(fns) * size
-        if self.ob_length == 3:
+        if self.ob_length in (2, 3):
             self.ob_length = 4
 
         self.average = average
@@ -149,8 +149,10 @@ class LaneVehicleGenerator(BaseGenerator):
         for i in range(len(self.fns)):
             result = results[i]
 
-            # pressure returns result of each intersections, so return directly
-            if self.I.id in result:
+            # Only pressure is keyed by intersection. Lane IDs may legitimately
+            # equal an intersection ID in converted SUMO networks, so checking
+            # key membership here corrupts lane-based observations.
+            if self.fns[i] == "pressure":
                 ret = np.append(ret, result[self.I.id])
                 continue
             fn_result = np.array([])
@@ -189,4 +191,3 @@ if __name__ == "__main__":
     for _ in range(100):
         world.step()
     print(laneVehicle.generate())
-

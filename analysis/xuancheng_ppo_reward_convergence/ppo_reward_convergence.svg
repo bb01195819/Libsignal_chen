@@ -1,0 +1,737 @@
+<?xml version="1.0" encoding="utf-8"  standalone="no"?>
+<svg 
+ viewBox="0 0 1600 1050"
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+
+<title>Gnuplot</title>
+<desc>Produced by GNUPLOT 6.0 patchlevel 0 </desc>
+
+<g id="gnuplot_canvas">
+
+<rect x="0" y="0" width="1600" height="1050" fill="none"/>
+<defs>
+
+	<circle id='gpDot' r='0.5' stroke-width='0.5' stroke='currentColor'/>
+	<path id='gpPt0' stroke-width='0.148' stroke='currentColor' d='M-1,0 h2 M0,-1 v2'/>
+	<path id='gpPt1' stroke-width='0.148' stroke='currentColor' d='M-1,-1 L1,1 M1,-1 L-1,1'/>
+	<path id='gpPt2' stroke-width='0.148' stroke='currentColor' d='M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1'/>
+	<rect id='gpPt3' stroke-width='0.148' stroke='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<rect id='gpPt4' stroke-width='0.148' stroke='currentColor' fill='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<circle id='gpPt5' stroke-width='0.148' stroke='currentColor' cx='0' cy='0' r='1'/>
+	<use xlink:href='#gpPt5' id='gpPt6' fill='currentColor' stroke='none'/>
+	<path id='gpPt7' stroke-width='0.148' stroke='currentColor' d='M0,-1.33 L-1.33,0.67 L1.33,0.67 z'/>
+	<use xlink:href='#gpPt7' id='gpPt8' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt7' id='gpPt9' stroke='currentColor' transform='rotate(180)'/>
+	<use xlink:href='#gpPt9' id='gpPt10' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt3' id='gpPt11' stroke='currentColor' transform='rotate(45)'/>
+	<use xlink:href='#gpPt11' id='gpPt12' fill='currentColor' stroke='none'/>
+	<path id='gpPt13' stroke-width='0.148' stroke='currentColor' d='M0,1.330 L1.265,0.411 L0.782,-1.067 L-0.782,-1.076 L-1.265,0.411 z'/>
+	<use xlink:href='#gpPt13' id='gpPt14' fill='currentColor' stroke='none'/>
+	<filter id='textbox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='white' flood-opacity='1' result='bgnd'/>
+	  <feComposite in='SourceGraphic' in2='bgnd' operator='atop'/>
+	</filter>
+	<filter id='greybox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='lightgrey' flood-opacity='1' result='grey'/>
+	  <feComposite in='SourceGraphic' in2='grey' operator='atop'/>
+	</filter>
+</defs>
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,435.76 L1551.99,435.76  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,435.76 L173.50,435.76 M1551.99,435.76 L1538.49,435.76  '/>	<g transform="translate(147.40,441.61)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-10000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,386.54 L1551.99,386.54  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,386.54 L173.50,386.54 M1551.99,386.54 L1538.49,386.54  '/>	<g transform="translate(147.40,392.39)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-9000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,337.32 L1551.99,337.32  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,337.32 L173.50,337.32 M1551.99,337.32 L1538.49,337.32  '/>	<g transform="translate(147.40,343.17)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-8000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,288.10 L1347.09,288.10  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,288.10 L173.50,288.10 M1551.99,288.10 L1538.49,288.10  '/>	<g transform="translate(147.40,293.95)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-7000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,238.88 L1347.09,238.88  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,238.88 L173.50,238.88 M1551.99,238.88 L1538.49,238.88  '/>	<g transform="translate(147.40,244.73)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-6000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,189.67 L1347.09,189.67  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,189.67 L173.50,189.67 M1551.99,189.67 L1538.49,189.67  '/>	<g transform="translate(147.40,195.52)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-5000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,140.45 L1551.99,140.45  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,140.45 L173.50,140.45 M1551.99,140.45 L1538.49,140.45  '/>	<g transform="translate(147.40,146.30)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-4000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,91.23 L1551.99,91.23  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,91.23 L173.50,91.23 M1551.99,91.23 L1538.49,91.23  '/>	<g transform="translate(147.40,97.08)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-3000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,42.01 L1551.99,42.01  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,42.01 L173.50,42.01 M1551.99,42.01 L1538.49,42.01  '/>	<g transform="translate(147.40,47.86)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-2000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,435.76 L160.00,42.01  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,435.76 L160.00,422.26 M160.00,42.01 L160.00,55.51  '/>	<g transform="translate(160.00,468.61)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M299.90,435.76 L299.90,42.01  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M299.90,435.76 L299.90,422.26 M299.90,42.01 L299.90,55.51  '/>	<g transform="translate(299.90,468.61)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 20</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M439.80,435.76 L439.80,42.01  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M439.80,435.76 L439.80,422.26 M439.80,42.01 L439.80,55.51  '/>	<g transform="translate(439.80,468.61)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 40</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M579.70,435.76 L579.70,42.01  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M579.70,435.76 L579.70,422.26 M579.70,42.01 L579.70,55.51  '/>	<g transform="translate(579.70,468.61)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 60</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M719.59,435.76 L719.59,42.01  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M719.59,435.76 L719.59,422.26 M719.59,42.01 L719.59,55.51  '/>	<g transform="translate(719.59,468.61)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 80</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M859.49,435.76 L859.49,42.01  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M859.49,435.76 L859.49,422.26 M859.49,42.01 L859.49,55.51  '/>	<g transform="translate(859.49,468.61)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 100</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M999.39,435.76 L999.39,42.01  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M999.39,435.76 L999.39,422.26 M999.39,42.01 L999.39,55.51  '/>	<g transform="translate(999.39,468.61)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 120</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M1139.29,435.76 L1139.29,42.01  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M1139.29,435.76 L1139.29,422.26 M1139.29,42.01 L1139.29,55.51  '/>	<g transform="translate(1139.29,468.61)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 140</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M1279.19,435.76 L1279.19,42.01  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M1279.19,435.76 L1279.19,422.26 M1279.19,42.01 L1279.19,55.51  '/>	<g transform="translate(1279.19,468.61)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 160</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M1419.09,435.76 L1419.09,292.89 M1419.09,184.89 L1419.09,42.01  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M1419.09,435.76 L1419.09,422.26 M1419.09,42.01 L1419.09,55.51  '/>	<g transform="translate(1419.09,468.61)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 180</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,42.01 L160.00,435.76 L1551.99,435.76 L1551.99,42.01 L160.00,42.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1a" ><title>TRAIN raw</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(1498.29,204.24)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >TRAIN raw</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(158, 202, 225)'  d='M1510.89,198.39 L1574.79,198.39 M160.00,190.77 L166.99,190.55 L173.99,190.26 L180.98,187.80 L187.98,188.13 L194.97,176.60
+		L201.97,172.00 L208.96,176.29 L215.96,168.57 L222.95,167.57 L229.95,167.32 L236.94,166.97 L243.94,165.82 L250.93,176.35
+		L257.93,162.53 L264.92,169.85 L271.92,160.26 L278.91,156.32 L285.91,171.38 L292.90,165.22 L299.90,159.63 L306.89,156.66
+		L313.89,161.04 L320.88,155.73 L327.88,156.83 L334.87,154.95 L341.87,159.21 L348.86,147.40 L355.86,146.59 L362.85,146.94
+		L369.85,145.97 L376.84,147.85 L383.84,142.66 L390.83,146.47 L397.83,139.46 L404.82,134.60 L411.82,134.47 L418.81,146.54
+		L425.81,131.96 L432.80,127.34 L439.80,138.20 L446.79,137.00 L453.79,136.66 L460.78,132.26 L467.78,128.01 L474.77,122.74
+		L481.77,130.16 L488.76,119.99 L495.76,141.14 L502.75,126.10 L509.75,113.63 L516.74,116.69 L523.74,120.65 L530.73,125.33
+		L537.73,122.26 L544.72,121.39 L551.72,120.78 L558.71,120.08 L565.71,116.59 L572.70,116.94 L579.70,125.37 L586.69,116.82
+		L593.69,113.44 L600.68,129.16 L607.68,125.24 L614.67,121.74 L621.67,112.07 L628.66,114.08 L635.65,112.71 L642.65,110.65
+		L649.64,119.73 L656.64,118.44 L663.63,116.84 L670.63,117.65 L677.62,107.98 L684.62,112.67 L691.61,112.04 L698.61,109.00
+		L705.60,112.85 L712.60,114.68 L719.59,121.25 L726.59,104.79 L733.58,103.86 L740.58,111.86 L747.57,106.69 L754.57,106.72
+		L761.56,107.00 L768.56,103.37 L775.55,109.46 L782.55,103.24 L789.54,111.07 L796.54,105.49 L803.53,102.84 L810.53,96.58
+		L817.52,104.83 L824.52,94.94 L831.51,107.72 L838.51,115.82 L845.50,105.61 L852.50,106.07 L859.49,98.83 L866.49,97.53
+		L873.48,109.31 L880.48,101.06 L887.47,93.68 L894.47,96.63 L901.46,97.02 L908.46,104.69 L915.45,98.92 L922.45,101.36
+		L929.44,103.08 L936.44,93.63 L943.43,92.55 L950.43,88.35 L957.42,102.74 L964.42,99.03 L971.41,103.74 L978.41,103.53
+		L985.40,107.23 L992.40,101.33 L999.39,104.52 L1006.39,101.48 L1013.38,95.16 L1020.38,95.73 L1027.37,101.74 L1034.37,110.43
+		L1041.36,106.80 L1048.36,103.23 L1055.35,97.50 L1062.35,108.91 L1069.34,103.04 L1076.34,112.59 L1083.33,105.12 L1090.32,101.97
+		L1097.32,98.50 L1104.31,104.61 L1111.31,94.14 L1118.30,99.49 L1125.30,95.33 L1132.29,97.85 L1139.29,98.73 L1146.28,104.27
+		L1153.28,94.20 L1160.27,97.54 L1167.27,103.34 L1174.26,100.18 L1181.26,97.36 L1188.25,98.02 L1195.25,89.99 L1202.24,98.90
+		L1209.24,98.20 L1216.23,99.53 L1223.23,105.25 L1230.22,100.41 L1237.22,107.88 L1244.21,101.76 L1251.21,106.32 L1258.20,104.30
+		L1265.20,104.01 L1272.19,94.86 L1279.19,104.71 L1286.18,99.38 L1293.18,103.21 L1300.17,102.97 L1307.17,93.26 L1314.16,100.38
+		L1321.16,99.89 L1328.15,107.19 L1335.15,103.83 L1342.14,104.87 L1349.14,104.55 L1356.13,105.82 L1363.13,101.63 L1370.12,104.43
+		L1377.12,102.85 L1384.11,104.23 L1391.11,105.86 L1398.10,97.85 L1405.10,101.35 L1412.09,113.15 L1419.09,103.69 L1426.08,108.12
+		L1433.08,102.04 L1440.07,105.68 L1447.07,102.13 L1454.06,101.88 L1461.06,106.96 L1468.05,102.03 L1475.05,106.67 L1482.04,103.49
+		L1489.04,118.34 L1496.03,106.00 L1503.03,102.43 L1510.02,100.85 L1517.02,92.61 L1524.01,98.05 L1531.01,109.31 L1538.00,112.03
+		L1545.00,97.89 L1551.99,101.97  '/></g>
+	</g>
+	<g id="gnuplot_plot_2a" ><title>TRAIN MA(10)</title>
+<g fill="none" color="white" stroke="rgb(158, 202, 225)" stroke-width="3.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="3.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(1498.29,231.24)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >TRAIN MA(10)</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="3.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  8,  81, 156)'  d='M1510.89,225.39 L1574.79,225.39 M160.00,190.77 L166.99,190.66 L173.99,190.53 L180.98,189.84 L187.98,189.50 L194.97,187.35
+		L201.97,185.16 L208.96,184.05 L215.96,182.33 L222.95,180.85 L229.95,178.51 L236.94,176.15 L243.94,173.71 L250.93,172.56
+		L257.93,170.00 L264.92,169.33 L271.92,168.15 L278.91,166.16 L285.91,166.44 L292.90,166.20 L299.90,165.43 L306.89,164.40
+		L313.89,163.92 L320.88,161.86 L327.88,161.29 L334.87,159.80 L341.87,159.70 L348.86,158.80 L355.86,156.32 L362.85,154.50
+		L369.85,153.13 L376.84,152.25 L383.84,150.41 L390.83,149.49 L397.83,147.75 L404.82,145.72 L411.82,143.24 L418.81,143.16
+		L425.81,141.69 L432.80,139.73 L439.80,138.96 L446.79,137.87 L453.79,137.27 L460.78,135.85 L467.78,134.70 L474.77,133.52
+		L481.77,133.09 L488.76,130.43 L495.76,131.35 L502.75,131.23 L509.75,128.77 L516.74,126.74 L523.74,125.14 L530.73,124.44
+		L537.73,123.87 L544.72,123.73 L551.72,122.80 L558.71,122.81 L565.71,120.35 L572.70,119.43 L579.70,120.61 L586.69,120.62
+		L593.69,119.90 L600.68,120.28 L607.68,120.58 L614.67,120.62 L621.67,119.75 L628.66,119.15 L635.65,118.76 L642.65,118.13
+		L649.64,117.56 L656.64,117.73 L663.63,118.07 L670.63,116.92 L677.62,115.19 L684.62,114.28 L691.61,114.28 L698.61,113.77
+		L705.60,113.79 L712.60,114.19 L719.59,114.34 L726.59,112.98 L733.58,111.68 L740.58,111.10 L747.57,110.97 L754.57,110.37
+		L761.56,109.87 L768.56,109.31 L775.55,108.97 L782.55,107.82 L789.54,106.81 L796.54,106.88 L803.53,106.77 L810.53,105.25
+		L817.52,105.06 L824.52,103.88 L831.51,103.95 L838.51,105.20 L845.50,104.81 L852.50,105.10 L859.49,103.87 L866.49,103.07
+		L873.48,103.72 L880.48,104.17 L887.47,103.06 L894.47,103.22 L901.46,102.15 L908.46,101.04 L915.45,100.37 L922.45,99.90
+		L929.44,100.33 L936.44,99.94 L943.43,98.26 L950.43,96.99 L957.42,97.90 L964.42,98.14 L971.41,98.81 L978.41,98.69
+		L985.40,99.52 L992.40,99.52 L999.39,99.67 L1006.39,100.45 L1013.38,100.71 L1020.38,101.45 L1027.37,101.35 L1034.37,102.49
+		L1041.36,102.80 L1048.36,102.76 L1055.35,101.79 L1062.35,102.55 L1069.34,102.40 L1076.34,103.51 L1083.33,104.51 L1090.32,105.13
+		L1097.32,104.81 L1104.31,104.23 L1111.31,102.96 L1118.30,102.59 L1125.30,102.37 L1132.29,101.26 L1139.29,100.83 L1146.28,100.00
+		L1153.28,98.91 L1160.27,98.46 L1167.27,98.95 L1174.26,98.51 L1181.26,98.83 L1188.25,98.68 L1195.25,98.15 L1202.24,98.25
+		L1209.24,98.20 L1216.23,97.73 L1223.23,98.83 L1230.22,99.12 L1237.22,99.57 L1244.21,99.73 L1251.21,100.63 L1258.20,101.25
+		L1265.20,102.66 L1272.19,102.25 L1279.19,102.90 L1286.18,102.89 L1293.18,102.68 L1300.17,102.94 L1307.17,101.48 L1314.16,101.34
+		L1321.16,100.70 L1328.15,100.99 L1335.15,100.97 L1342.14,101.97 L1349.14,101.95 L1356.13,102.60 L1363.13,102.44 L1370.12,102.58
+		L1377.12,103.54 L1384.11,103.93 L1391.11,104.53 L1398.10,103.59 L1405.10,103.34 L1412.09,104.17 L1419.09,104.09 L1426.08,104.32
+		L1433.08,104.36 L1440.07,104.48 L1447.07,104.41 L1454.06,104.18 L1461.06,104.29 L1468.05,104.70 L1475.05,105.24 L1482.04,104.27
+		L1489.04,105.73 L1496.03,105.52 L1503.03,105.56 L1510.02,105.08 L1517.02,104.13 L1524.01,103.74 L1531.01,103.98 L1538.00,104.98
+		L1545.00,104.10 L1551.99,103.95  '/></g>
+	</g>
+	<g id="gnuplot_plot_3a" ><title>TEST raw</title>
+<g fill="none" color="white" stroke="rgb(  8,  81, 156)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(1498.29,258.24)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >TEST raw</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(252, 187, 161)'  d='M1510.89,252.39 L1574.79,252.39 M160.00,389.98 L166.99,385.47 L173.99,395.39 L180.98,383.56 L187.98,374.91 L194.97,358.29
+		L201.97,356.70 L208.96,338.55 L215.96,336.70 L222.95,329.25 L229.95,331.86 L236.94,347.35 L243.94,330.33 L250.93,330.27
+		L257.93,338.69 L264.92,334.55 L271.92,323.96 L278.91,319.81 L285.91,308.63 L292.90,304.75 L299.90,303.02 L306.89,290.41
+		L313.89,293.32 L320.88,293.80 L327.88,285.00 L334.87,296.44 L341.87,290.51 L348.86,299.44 L355.86,299.28 L362.85,294.23
+		L369.85,292.18 L376.84,286.78 L383.84,294.37 L390.83,281.44 L397.83,275.00 L404.82,282.58 L411.82,279.88 L418.81,283.27
+		L425.81,267.22 L432.80,282.23 L439.80,274.10 L446.79,271.02 L453.79,276.97 L460.78,268.58 L467.78,274.43 L474.77,274.37
+		L481.77,267.10 L488.76,267.00 L495.76,266.19 L502.75,268.43 L509.75,273.97 L516.74,273.08 L523.74,263.13 L530.73,260.72
+		L537.73,258.21 L544.72,269.97 L551.72,261.82 L558.71,264.51 L565.71,267.23 L572.70,255.84 L579.70,261.26 L586.69,260.74
+		L593.69,257.99 L600.68,256.64 L607.68,255.20 L614.67,254.82 L621.67,255.19 L628.66,252.70 L635.65,253.18 L642.65,256.78
+		L649.64,253.43 L656.64,246.53 L663.63,255.77 L670.63,254.89 L677.62,261.31 L684.62,259.57 L691.61,246.25 L698.61,242.35
+		L705.60,248.06 L712.60,240.28 L719.59,243.72 L726.59,238.79 L733.58,234.51 L740.58,228.13 L747.57,230.90 L754.57,233.22
+		L761.56,234.79 L768.56,226.45 L775.55,231.02 L782.55,222.53 L789.54,221.73 L796.54,220.73 L803.53,220.14 L810.53,217.39
+		L817.52,222.10 L824.52,223.34 L831.51,222.52 L838.51,224.25 L845.50,221.81 L852.50,221.18 L859.49,220.72 L866.49,220.42
+		L873.48,221.12 L880.48,220.47 L887.47,218.36 L894.47,214.17 L901.46,218.12 L908.46,222.95 L915.45,224.88 L922.45,224.38
+		L929.44,214.77 L936.44,217.89 L943.43,220.90 L950.43,225.70 L957.42,221.01 L964.42,216.52 L971.41,229.94 L978.41,225.10
+		L985.40,221.73 L992.40,223.88 L999.39,224.62 L1006.39,221.59 L1013.38,217.83 L1020.38,215.96 L1027.37,214.33 L1034.37,209.67
+		L1041.36,222.01 L1048.36,223.96 L1055.35,227.60 L1062.35,221.75 L1069.34,219.86 L1076.34,219.10 L1083.33,221.30 L1090.32,217.68
+		L1097.32,219.80 L1104.31,219.97 L1111.31,218.31 L1118.30,215.23 L1125.30,214.66 L1132.29,213.68 L1139.29,213.80 L1146.28,210.54
+		L1153.28,213.71 L1160.27,208.16 L1167.27,209.05 L1174.26,214.08 L1181.26,209.20 L1188.25,210.97 L1195.25,206.26 L1202.24,205.40
+		L1209.24,205.42 L1216.23,204.02 L1223.23,204.40 L1230.22,205.80 L1237.22,206.81 L1244.21,209.28 L1251.21,213.69 L1258.20,207.50
+		L1265.20,212.27 L1272.19,209.89 L1279.19,206.64 L1286.18,205.20 L1293.18,204.59 L1300.17,203.32 L1307.17,201.78 L1314.16,204.85
+		L1321.16,199.94 L1328.15,195.80 L1335.15,193.44 L1342.14,201.44 L1349.14,203.47 L1356.13,205.69 L1363.13,203.30 L1370.12,200.01
+		L1377.12,201.98 L1384.11,197.99 L1391.11,198.25 L1398.10,200.98 L1405.10,207.03 L1412.09,200.68 L1419.09,209.61 L1426.08,199.70
+		L1433.08,201.13 L1440.07,202.58 L1447.07,201.90 L1454.06,203.85 L1461.06,191.84 L1468.05,191.42 L1475.05,195.95 L1482.04,194.76
+		L1489.04,196.57 L1496.03,202.88 L1503.03,203.82 L1510.02,198.37 L1517.02,206.85 L1524.01,196.21 L1531.01,205.04 L1538.00,201.50
+		L1545.00,203.18 L1551.99,201.44  '/></g>
+	</g>
+	<g id="gnuplot_plot_4a" ><title>TEST MA(10)</title>
+<g fill="none" color="white" stroke="rgb(252, 187, 161)" stroke-width="3.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="3.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(1498.29,285.24)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >TEST MA(10)</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="3.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(165,  15,  21)'  d='M1510.89,279.39 L1574.79,279.39 M160.00,389.98 L166.99,387.72 L173.99,390.28 L180.98,388.60 L187.98,385.86 L194.97,381.27
+		L201.97,377.76 L208.96,372.86 L215.96,368.84 L222.95,364.88 L229.95,359.07 L236.94,355.26 L243.94,348.75 L250.93,343.42
+		L257.93,339.80 L264.92,337.43 L271.92,334.15 L278.91,332.28 L285.91,329.47 L292.90,327.02 L299.90,324.14 L306.89,318.44
+		L313.89,314.74 L320.88,311.09 L327.88,305.72 L334.87,301.91 L341.87,298.57 L348.86,296.53 L355.86,295.60 L362.85,294.54
+		L369.85,293.46 L376.84,293.10 L383.84,293.20 L390.83,291.97 L397.83,290.97 L404.82,289.58 L411.82,288.52 L418.81,286.90
+		L425.81,283.70 L432.80,282.50 L439.80,280.69 L446.79,279.11 L453.79,277.37 L460.78,276.08 L467.78,276.03 L474.77,275.21
+		L481.77,273.93 L488.76,272.30 L495.76,272.20 L502.75,270.82 L509.75,270.81 L516.74,271.01 L523.74,269.63 L530.73,268.84
+		L537.73,267.22 L544.72,266.78 L551.72,266.25 L558.71,266.00 L565.71,266.11 L572.70,264.85 L579.70,263.58 L586.69,262.34
+		L593.69,261.83 L600.68,261.42 L607.68,261.12 L614.67,259.60 L621.67,258.94 L628.66,257.76 L635.65,256.35 L642.65,256.45
+		L649.64,255.67 L656.64,254.25 L663.63,254.02 L670.63,253.85 L677.62,254.46 L684.62,254.93 L691.61,254.04 L698.61,253.01
+		L705.60,252.49 L712.60,250.84 L719.59,249.87 L726.59,249.10 L733.58,246.97 L740.58,244.30 L747.57,241.26 L754.57,238.62
+		L761.56,237.47 L768.56,235.89 L775.55,234.18 L782.55,232.41 L789.54,230.21 L796.54,228.40 L803.53,226.96 L810.53,225.89
+		L817.52,225.01 L824.52,224.02 L831.51,222.80 L838.51,222.58 L845.50,221.66 L852.50,221.52 L859.49,221.42 L866.49,221.39
+		L873.48,221.49 L880.48,221.79 L887.47,221.42 L894.47,220.50 L901.46,220.06 L908.46,219.93 L915.45,220.24 L922.45,220.56
+		L929.44,219.96 L936.44,219.71 L943.43,219.69 L950.43,220.21 L957.42,220.48 L964.42,220.71 L971.41,221.89 L978.41,222.11
+		L985.40,221.79 L992.40,221.74 L999.39,222.73 L1006.39,223.10 L1013.38,222.79 L1020.38,221.82 L1027.37,221.15 L1034.37,220.46
+		L1041.36,219.67 L1048.36,219.56 L1055.35,220.15 L1062.35,219.93 L1069.34,219.46 L1076.34,219.21 L1083.33,219.56 L1090.32,219.73
+		L1097.32,220.27 L1104.31,221.30 L1111.31,220.93 L1118.30,220.06 L1125.30,218.77 L1132.29,217.96 L1139.29,217.35 L1146.28,216.50
+		L1153.28,215.74 L1160.27,214.79 L1167.27,213.71 L1174.26,213.12 L1181.26,212.21 L1188.25,211.78 L1195.25,210.94 L1202.24,210.12
+		L1209.24,209.28 L1216.23,208.63 L1223.23,207.69 L1230.22,207.46 L1237.22,207.23 L1244.21,206.75 L1251.21,207.20 L1258.20,206.86
+		L1265.20,207.46 L1272.19,207.91 L1279.19,208.03 L1286.18,208.15 L1293.18,208.17 L1300.17,207.92 L1307.17,207.42 L1314.16,206.97
+		L1321.16,205.60 L1328.15,204.43 L1335.15,202.55 L1342.14,201.70 L1349.14,201.38 L1356.13,201.43 L1363.13,201.30 L1370.12,200.97
+		L1377.12,200.99 L1384.11,200.31 L1391.11,200.14 L1398.10,200.66 L1405.10,202.01 L1412.09,201.94 L1419.09,202.55 L1426.08,201.95
+		L1433.08,201.74 L1440.07,201.99 L1447.07,201.99 L1454.06,202.57 L1461.06,201.93 L1468.05,200.98 L1475.05,199.87 L1482.04,199.27
+		L1489.04,197.97 L1496.03,198.29 L1503.03,198.56 L1510.02,198.14 L1517.02,198.63 L1524.01,197.87 L1531.01,199.19 L1538.00,200.19
+		L1545.00,200.92 L1551.99,201.59  '/></g>
+	</g>
+<g fill="none" color="white" stroke="rgb(165,  15,  21)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,42.01 L160.00,435.76 L1551.99,435.76 L1551.99,42.01 L160.00,42.01 Z  '/>	<g transform="translate(54.70,238.89) rotate(270.00)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" >Reward (higher is better)</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(855.99,7.36)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" >4/3 h07 — high demand (35,284 vehicles)</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,955.50 L1551.99,955.50  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,955.50 L173.50,955.50 M1551.99,955.50 L1538.49,955.50  '/>	<g transform="translate(147.40,961.35)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-4500</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,911.75 L1551.99,911.75  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,911.75 L173.50,911.75 M1551.99,911.75 L1538.49,911.75  '/>	<g transform="translate(147.40,917.60)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-4000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,868.00 L1551.99,868.00  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,868.00 L173.50,868.00 M1551.99,868.00 L1538.49,868.00  '/>	<g transform="translate(147.40,873.85)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-3500</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,824.25 L1551.99,824.25  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,824.25 L173.50,824.25 M1551.99,824.25 L1538.49,824.25  '/>	<g transform="translate(147.40,830.10)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-3000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,780.50 L1347.09,780.50  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,780.50 L173.50,780.50 M1551.99,780.50 L1538.49,780.50  '/>	<g transform="translate(147.40,786.35)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-2500</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,736.76 L1347.09,736.76  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,736.76 L173.50,736.76 M1551.99,736.76 L1538.49,736.76  '/>	<g transform="translate(147.40,742.61)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-2000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,693.01 L1551.99,693.01  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,693.01 L173.50,693.01 M1551.99,693.01 L1538.49,693.01  '/>	<g transform="translate(147.40,698.86)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-1500</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,649.26 L1551.99,649.26  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,649.26 L173.50,649.26 M1551.99,649.26 L1538.49,649.26  '/>	<g transform="translate(147.40,655.11)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-1000</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,605.51 L1551.99,605.51  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,605.51 L173.50,605.51 M1551.99,605.51 L1538.49,605.51  '/>	<g transform="translate(147.40,611.36)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >-500</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,561.76 L1551.99,561.76  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,561.76 L173.50,561.76 M1551.99,561.76 L1538.49,561.76  '/>	<g transform="translate(147.40,567.61)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" > 0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M160.00,955.50 L160.00,561.76  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,955.50 L160.00,942.00 M160.00,561.76 L160.00,575.26  '/>	<g transform="translate(160.00,988.35)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M299.90,955.50 L299.90,561.76  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M299.90,955.50 L299.90,942.00 M299.90,561.76 L299.90,575.26  '/>	<g transform="translate(299.90,988.35)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 20</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M439.80,955.50 L439.80,561.76  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M439.80,955.50 L439.80,942.00 M439.80,561.76 L439.80,575.26  '/>	<g transform="translate(439.80,988.35)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 40</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M579.70,955.50 L579.70,561.76  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M579.70,955.50 L579.70,942.00 M579.70,561.76 L579.70,575.26  '/>	<g transform="translate(579.70,988.35)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 60</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M719.59,955.50 L719.59,561.76  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M719.59,955.50 L719.59,942.00 M719.59,561.76 L719.59,575.26  '/>	<g transform="translate(719.59,988.35)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 80</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M859.49,955.50 L859.49,561.76  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M859.49,955.50 L859.49,942.00 M859.49,561.76 L859.49,575.26  '/>	<g transform="translate(859.49,988.35)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 100</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M999.39,955.50 L999.39,561.76  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M999.39,955.50 L999.39,942.00 M999.39,561.76 L999.39,575.26  '/>	<g transform="translate(999.39,988.35)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 120</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M1139.29,955.50 L1139.29,561.76  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M1139.29,955.50 L1139.29,942.00 M1139.29,561.76 L1139.29,575.26  '/>	<g transform="translate(1139.29,988.35)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 140</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M1279.19,955.50 L1279.19,561.76  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M1279.19,955.50 L1279.19,942.00 M1279.19,561.76 L1279.19,575.26  '/>	<g transform="translate(1279.19,988.35)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 160</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(217, 217, 217)' stroke-dasharray='2,4' class="gridline"  d='M1419.09,955.50 L1419.09,812.63 M1419.09,704.63 L1419.09,561.76  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M1419.09,955.50 L1419.09,942.00 M1419.09,561.76 L1419.09,575.26  '/>	<g transform="translate(1419.09,988.35)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" > 180</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,561.76 L160.00,955.50 L1551.99,955.50 L1551.99,561.76 L160.00,561.76 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1b" ><title>TRAIN raw</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(1498.29,723.98)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >TRAIN raw</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(158, 202, 225)'  d='M1510.89,718.13 L1574.79,718.13 M160.00,643.78 L166.99,651.38 L173.99,638.80 L180.98,623.61 L187.98,613.82 L194.97,606.24
+		L201.97,603.55 L208.96,604.58 L215.96,600.25 L222.95,612.80 L229.95,612.66 L236.94,610.34 L243.94,609.44 L250.93,615.11
+		L257.93,607.54 L264.92,614.97 L271.92,607.86 L278.91,603.59 L285.91,601.82 L292.90,599.31 L299.90,602.87 L306.89,601.12
+		L313.89,599.46 L320.88,602.66 L327.88,606.29 L334.87,609.11 L341.87,595.58 L348.86,600.68 L355.86,599.03 L362.85,587.37
+		L369.85,606.52 L376.84,596.66 L383.84,600.00 L390.83,588.01 L397.83,603.23 L404.82,597.47 L411.82,595.61 L418.81,589.88
+		L425.81,595.32 L432.80,586.36 L439.80,594.89 L446.79,595.09 L453.79,595.19 L460.78,596.28 L467.78,589.61 L474.77,593.19
+		L481.77,594.84 L488.76,592.22 L495.76,592.61 L502.75,586.59 L509.75,591.34 L516.74,584.48 L523.74,590.23 L530.73,586.82
+		L537.73,596.31 L544.72,594.00 L551.72,594.53 L558.71,594.93 L565.71,587.15 L572.70,600.02 L579.70,586.13 L586.69,590.63
+		L593.69,581.16 L600.68,589.74 L607.68,590.62 L614.67,593.39 L621.67,589.01 L628.66,591.57 L635.65,592.56 L642.65,590.63
+		L649.64,591.87 L656.64,590.62 L663.63,589.82 L670.63,598.26 L677.62,599.39 L684.62,593.36 L691.61,595.65 L698.61,593.03
+		L705.60,594.18 L712.60,598.27 L719.59,597.12 L726.59,590.58 L733.58,591.72 L740.58,593.83 L747.57,591.89 L754.57,589.60
+		L761.56,597.35 L768.56,592.12 L775.55,601.49 L782.55,598.88 L789.54,595.43 L796.54,591.75 L803.53,598.77 L810.53,594.82
+		L817.52,600.74 L824.52,593.62 L831.51,597.26 L838.51,597.57 L845.50,591.91 L852.50,592.70 L859.49,595.42 L866.49,594.75
+		L873.48,597.97 L880.48,598.96 L887.47,599.19 L894.47,595.54 L901.46,597.39 L908.46,585.63 L915.45,594.36 L922.45,594.35
+		L929.44,594.16 L936.44,592.61 L943.43,598.54 L950.43,587.37 L957.42,590.54 L964.42,597.12 L971.41,595.26 L978.41,596.74
+		L985.40,599.15 L992.40,597.52 L999.39,596.29 L1006.39,592.15 L1013.38,598.79 L1020.38,594.90 L1027.37,596.37 L1034.37,600.39
+		L1041.36,598.20 L1048.36,596.45 L1055.35,595.52 L1062.35,597.38 L1069.34,597.00 L1076.34,593.71 L1083.33,594.75 L1090.32,597.95
+		L1097.32,594.33 L1104.31,599.15 L1111.31,594.78 L1118.30,592.40 L1125.30,604.44 L1132.29,595.53 L1139.29,607.76 L1146.28,595.88
+		L1153.28,599.44 L1160.27,596.62 L1167.27,600.38 L1174.26,596.00 L1181.26,597.97 L1188.25,599.47 L1195.25,600.45 L1202.24,598.16
+		L1209.24,591.12 L1216.23,598.06 L1223.23,600.95 L1230.22,593.69 L1237.22,600.55 L1244.21,600.03 L1251.21,598.53 L1258.20,592.10
+		L1265.20,596.10 L1272.19,593.38 L1279.19,602.85 L1286.18,605.21 L1293.18,593.16 L1300.17,598.76 L1307.17,603.29 L1314.16,596.63
+		L1321.16,599.69 L1328.15,593.82 L1335.15,604.22 L1342.14,599.72 L1349.14,590.11 L1356.13,599.82 L1363.13,599.57 L1370.12,599.56
+		L1377.12,604.51 L1384.11,600.41 L1391.11,601.65 L1398.10,591.34 L1405.10,605.32 L1412.09,602.18 L1419.09,596.73 L1426.08,599.14
+		L1433.08,596.78 L1440.07,605.01 L1447.07,596.63 L1454.06,596.15 L1461.06,604.66 L1468.05,596.87 L1475.05,599.56 L1482.04,596.75
+		L1489.04,599.82 L1496.03,596.61 L1503.03,603.56 L1510.02,599.35 L1517.02,598.68 L1524.01,601.17 L1531.01,596.87 L1538.00,592.42
+		L1545.00,599.32 L1551.99,602.26  '/></g>
+	</g>
+	<g id="gnuplot_plot_2b" ><title>TRAIN MA(10)</title>
+<g fill="none" color="white" stroke="rgb(158, 202, 225)" stroke-width="3.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="3.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(1498.29,750.98)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >TRAIN MA(10)</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="3.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  8,  81, 156)'  d='M1510.89,745.13 L1574.79,745.13 M160.00,643.78 L166.99,647.58 L173.99,644.65 L180.98,639.39 L187.98,634.28 L194.97,629.61
+		L201.97,625.88 L208.96,623.22 L215.96,620.67 L222.95,619.88 L229.95,616.77 L236.94,612.66 L243.94,609.73 L250.93,608.88
+		L257.93,608.25 L264.92,609.12 L271.92,609.55 L278.91,609.46 L285.91,609.61 L292.90,608.26 L299.90,607.28 L306.89,606.36
+		L313.89,605.36 L320.88,604.12 L327.88,603.99 L334.87,603.41 L341.87,602.18 L348.86,601.89 L355.86,601.61 L362.85,600.42
+		L369.85,600.78 L376.84,600.34 L383.84,600.39 L390.83,598.93 L397.83,598.62 L404.82,597.45 L411.82,597.46 L418.81,596.38
+		L425.81,596.01 L432.80,595.91 L439.80,594.74 L446.79,594.59 L453.79,594.10 L460.78,594.93 L467.78,593.57 L474.77,593.14
+		L481.77,593.07 L488.76,593.30 L495.76,593.03 L502.75,593.05 L509.75,592.70 L516.74,591.64 L523.74,591.14 L530.73,590.19
+		L537.73,590.86 L544.72,590.94 L551.72,590.91 L558.71,591.18 L565.71,590.64 L572.70,591.98 L579.70,591.46 L586.69,592.07
+		L593.69,591.17 L600.68,591.46 L607.68,590.89 L614.67,590.83 L621.67,590.28 L628.66,589.94 L635.65,590.48 L642.65,589.54
+		L649.64,590.12 L656.64,590.12 L663.63,590.98 L670.63,591.84 L677.62,592.71 L684.62,592.71 L691.61,593.37 L698.61,593.52
+		L705.60,593.68 L712.60,594.44 L719.59,594.97 L726.59,594.97 L733.58,595.16 L740.58,594.71 L747.57,593.96 L754.57,593.59
+		L761.56,593.76 L768.56,593.67 L775.55,594.40 L782.55,594.46 L789.54,594.29 L796.54,594.41 L803.53,595.11 L810.53,595.21
+		L817.52,596.10 L824.52,596.50 L831.51,596.49 L838.51,597.03 L845.50,596.08 L852.50,595.46 L859.49,595.46 L866.49,595.76
+		L873.48,595.68 L880.48,596.09 L887.47,595.94 L894.47,596.13 L901.46,596.14 L908.46,594.95 L915.45,595.19 L922.45,595.36
+		L929.44,595.23 L936.44,595.02 L943.43,595.07 L950.43,593.91 L957.42,593.05 L964.42,593.21 L971.41,592.99 L978.41,594.10
+		L985.40,594.58 L992.40,594.90 L999.39,595.11 L1006.39,595.07 L1013.38,595.09 L1020.38,595.85 L1027.37,596.43 L1034.37,596.76
+		L1041.36,597.05 L1048.36,597.02 L1055.35,596.66 L1062.35,596.65 L1069.34,596.72 L1076.34,596.87 L1083.33,596.47 L1090.32,596.77
+		L1097.32,596.57 L1104.31,596.44 L1111.31,596.10 L1118.30,595.70 L1125.30,596.59 L1132.29,596.41 L1139.29,597.48 L1146.28,597.70
+		L1153.28,598.17 L1160.27,598.03 L1167.27,598.64 L1174.26,598.32 L1181.26,598.64 L1188.25,599.35 L1195.25,598.95 L1202.24,599.21
+		L1209.24,597.55 L1216.23,597.77 L1223.23,597.92 L1230.22,597.62 L1237.22,597.64 L1244.21,598.04 L1251.21,598.10 L1258.20,597.36
+		L1265.20,596.93 L1272.19,596.45 L1279.19,597.62 L1286.18,598.34 L1293.18,597.56 L1300.17,598.07 L1307.17,598.34 L1314.16,598.00
+		L1321.16,598.12 L1328.15,598.29 L1335.15,599.10 L1342.14,599.74 L1349.14,598.46 L1356.13,597.92 L1363.13,598.56 L1370.12,598.64
+		L1377.12,598.76 L1384.11,599.14 L1391.11,599.34 L1398.10,599.09 L1405.10,599.20 L1412.09,599.45 L1419.09,600.11 L1426.08,600.04
+		L1433.08,599.76 L1440.07,600.31 L1447.07,599.52 L1454.06,599.09 L1461.06,599.39 L1468.05,599.95 L1475.05,599.37 L1482.04,598.83
+		L1489.04,599.14 L1496.03,598.88 L1503.03,599.56 L1510.02,599.00 L1517.02,599.20 L1524.01,599.70 L1531.01,598.92 L1538.00,598.48
+		L1545.00,598.46 L1551.99,599.01  '/></g>
+	</g>
+	<g id="gnuplot_plot_3b" ><title>TEST raw</title>
+<g fill="none" color="white" stroke="rgb(  8,  81, 156)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(1498.29,777.98)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >TEST raw</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(252, 187, 161)'  d='M1510.89,772.13 L1574.79,772.13 M160.00,945.00 L166.99,932.21 L173.99,914.19 L180.98,886.47 L187.98,861.83 L194.97,851.77
+		L201.97,848.64 L208.96,832.94 L215.96,833.76 L222.95,806.38 L229.95,809.04 L236.94,795.63 L243.94,781.80 L250.93,775.96
+		L257.93,759.24 L264.92,756.63 L271.92,746.89 L278.91,744.80 L285.91,740.28 L292.90,731.69 L299.90,721.17 L306.89,720.01
+		L313.89,710.08 L320.88,709.10 L327.88,704.83 L334.87,701.92 L341.87,703.02 L348.86,700.48 L355.86,692.84 L362.85,695.10
+		L369.85,693.01 L376.84,682.76 L383.84,692.74 L390.83,679.84 L397.83,679.87 L404.82,695.13 L411.82,689.04 L418.81,682.56
+		L425.81,686.69 L432.80,686.93 L439.80,676.61 L446.79,665.74 L453.79,672.23 L460.78,669.52 L467.78,670.33 L474.77,669.96
+		L481.77,662.21 L488.76,674.40 L495.76,672.81 L502.75,666.52 L509.75,659.07 L516.74,660.22 L523.74,661.18 L530.73,660.11
+		L537.73,658.43 L544.72,657.13 L551.72,658.72 L558.71,660.67 L565.71,651.12 L572.70,658.34 L579.70,651.14 L586.69,655.71
+		L593.69,659.81 L600.68,648.92 L607.68,647.71 L614.67,642.48 L621.67,635.66 L628.66,635.15 L635.65,634.57 L642.65,633.31
+		L649.64,621.53 L656.64,622.22 L663.63,627.77 L670.63,633.31 L677.62,627.18 L684.62,626.51 L691.61,624.64 L698.61,623.26
+		L705.60,622.62 L712.60,625.76 L719.59,626.58 L726.59,627.51 L733.58,616.64 L740.58,630.63 L747.57,629.10 L754.57,632.08
+		L761.56,643.65 L768.56,622.22 L775.55,634.53 L782.55,625.74 L789.54,639.63 L796.54,625.05 L803.53,648.88 L810.53,648.95
+		L817.52,616.35 L824.52,615.39 L831.51,619.96 L838.51,614.33 L845.50,613.75 L852.50,614.95 L859.49,614.45 L866.49,611.23
+		L873.48,612.89 L880.48,616.72 L887.47,620.01 L894.47,615.15 L901.46,623.13 L908.46,620.06 L915.45,629.54 L922.45,622.64
+		L929.44,631.32 L936.44,610.78 L943.43,614.41 L950.43,612.72 L957.42,608.98 L964.42,611.84 L971.41,619.85 L978.41,601.53
+		L985.40,615.33 L992.40,617.50 L999.39,610.05 L1006.39,606.38 L1013.38,610.32 L1020.38,609.69 L1027.37,614.76 L1034.37,616.59
+		L1041.36,610.16 L1048.36,614.03 L1055.35,621.65 L1062.35,618.22 L1069.34,611.23 L1076.34,603.87 L1083.33,608.43 L1090.32,609.23
+		L1097.32,611.28 L1104.31,612.24 L1111.31,611.21 L1118.30,606.22 L1125.30,606.53 L1132.29,606.86 L1139.29,610.64 L1146.28,607.42
+		L1153.28,617.82 L1160.27,618.46 L1167.27,618.00 L1174.26,622.02 L1181.26,617.06 L1188.25,612.29 L1195.25,614.71 L1202.24,624.75
+		L1209.24,622.14 L1216.23,616.91 L1223.23,621.50 L1230.22,626.11 L1237.22,614.50 L1244.21,615.86 L1251.21,615.69 L1258.20,624.16
+		L1265.20,608.16 L1272.19,613.67 L1279.19,615.07 L1286.18,613.46 L1293.18,610.38 L1300.17,608.98 L1307.17,610.69 L1314.16,609.21
+		L1321.16,617.10 L1328.15,611.08 L1335.15,609.27 L1342.14,610.99 L1349.14,625.70 L1356.13,610.08 L1363.13,617.24 L1370.12,616.68
+		L1377.12,618.90 L1384.11,624.61 L1391.11,612.94 L1398.10,616.67 L1405.10,616.10 L1412.09,616.35 L1419.09,614.42 L1426.08,619.97
+		L1433.08,616.19 L1440.07,620.59 L1447.07,620.00 L1454.06,614.41 L1461.06,617.79 L1468.05,616.23 L1475.05,616.50 L1482.04,618.19
+		L1489.04,620.45 L1496.03,618.51 L1503.03,616.74 L1510.02,617.07 L1517.02,620.33 L1524.01,615.13 L1531.01,606.56 L1538.00,616.64
+		L1545.00,617.25 L1551.99,615.40  '/></g>
+	</g>
+	<g id="gnuplot_plot_4b" ><title>TEST MA(10)</title>
+<g fill="none" color="white" stroke="rgb(252, 187, 161)" stroke-width="3.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="3.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(1498.29,804.98)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="end">
+		<text><tspan font-family="DejaVu Sans" >TEST MA(10)</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="3.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(165,  15,  21)'  d='M1510.89,799.13 L1574.79,799.13 M160.00,945.00 L166.99,938.60 L173.99,930.47 L180.98,919.47 L187.98,907.94 L194.97,898.58
+		L201.97,891.44 L208.96,884.13 L215.96,878.53 L222.95,871.32 L229.95,857.72 L236.94,844.06 L243.94,830.82 L250.93,819.77
+		L257.93,809.51 L264.92,800.00 L271.92,789.83 L278.91,781.01 L285.91,771.66 L292.90,764.20 L299.90,755.41 L306.89,747.85
+		L313.89,740.68 L320.88,733.99 L327.88,728.55 L334.87,723.08 L341.87,718.69 L348.86,714.26 L355.86,709.51 L362.85,705.85
+		L369.85,703.04 L376.84,699.31 L383.84,697.58 L390.83,694.65 L397.83,692.16 L404.82,691.48 L411.82,690.08 L418.81,688.29
+		L425.81,687.67 L432.80,686.86 L439.80,685.22 L446.79,683.52 L453.79,681.46 L460.78,680.43 L467.78,679.48 L474.77,676.96
+		L481.77,674.28 L488.76,673.46 L495.76,672.07 L502.75,670.03 L509.75,668.28 L516.74,667.73 L523.74,666.62 L530.73,665.68
+		L537.73,664.49 L544.72,663.21 L551.72,662.86 L558.71,661.49 L565.71,659.32 L572.70,658.50 L579.70,657.71 L586.69,657.25
+		L593.69,657.12 L600.68,656.00 L607.68,654.93 L614.67,653.46 L621.67,651.15 L628.66,648.60 L635.65,646.95 L642.65,644.44
+		L649.64,641.48 L656.64,638.14 L663.63,634.93 L670.63,633.37 L677.62,631.32 L684.62,629.72 L691.61,628.62 L698.61,627.43
+		L705.60,626.24 L712.60,625.48 L719.59,625.99 L726.59,626.51 L733.58,625.40 L740.58,625.13 L747.57,625.33 L754.57,625.88
+		L761.56,627.78 L768.56,627.68 L775.55,628.87 L782.55,628.87 L789.54,630.17 L796.54,629.93 L803.53,633.15 L810.53,634.98
+		L817.52,633.71 L824.52,632.04 L831.51,629.67 L838.51,628.88 L845.50,626.80 L852.50,625.72 L859.49,623.21 L866.49,621.82
+		L873.48,618.23 L880.48,615.00 L887.47,615.37 L894.47,615.34 L901.46,615.66 L908.46,616.23 L915.45,617.81 L922.45,618.58
+		L929.44,620.27 L936.44,620.23 L943.43,620.38 L950.43,619.98 L957.42,618.87 L964.42,618.54 L971.41,618.21 L978.41,616.36
+		L985.40,614.94 L992.40,614.43 L999.39,612.30 L1006.39,611.86 L1013.38,611.45 L1020.38,611.15 L1027.37,611.72 L1034.37,612.20
+		L1041.36,611.23 L1048.36,612.48 L1055.35,613.11 L1062.35,613.18 L1069.34,613.30 L1076.34,613.05 L1083.33,612.86 L1090.32,612.82
+		L1097.32,612.47 L1104.31,612.03 L1111.31,612.14 L1118.30,611.36 L1125.30,609.84 L1132.29,608.71 L1139.29,608.65 L1146.28,609.01
+		L1153.28,609.94 L1160.27,610.87 L1167.27,611.54 L1174.26,612.52 L1181.26,613.10 L1188.25,613.71 L1195.25,614.53 L1202.24,616.32
+		L1209.24,617.47 L1216.23,618.41 L1223.23,618.78 L1230.22,619.55 L1237.22,619.20 L1244.21,618.58 L1251.21,618.44 L1258.20,619.63
+		L1265.20,618.98 L1272.19,617.87 L1279.19,617.16 L1286.18,616.82 L1293.18,615.70 L1300.17,613.99 L1307.17,613.61 L1314.16,612.95
+		L1321.16,613.09 L1328.15,611.78 L1335.15,611.89 L1342.14,611.62 L1349.14,612.69 L1356.13,612.35 L1363.13,613.04 L1370.12,613.81
+		L1377.12,614.63 L1384.11,616.17 L1391.11,615.75 L1398.10,616.31 L1405.10,616.99 L1412.09,617.53 L1419.09,616.40 L1426.08,617.39
+		L1433.08,617.28 L1440.07,617.67 L1447.07,617.78 L1454.06,616.76 L1461.06,617.25 L1468.05,617.20 L1475.05,617.24 L1482.04,617.43
+		L1489.04,618.03 L1496.03,617.88 L1503.03,617.94 L1510.02,617.59 L1517.02,617.62 L1524.01,617.69 L1531.01,616.57 L1538.00,616.61
+		L1545.00,616.69 L1551.99,616.41  '/></g>
+	</g>
+<g fill="none" color="white" stroke="rgb(165,  15,  21)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.00,561.76 L160.00,955.50 L1551.99,955.50 L1551.99,561.76 L160.00,561.76 Z  '/>	<g transform="translate(67.30,758.63) rotate(270.00)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" >Reward (higher is better)</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(855.99,1028.85)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" >Episode</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(855.99,527.11)" stroke="none" fill="black" font-family="DejaVu Sans" font-size="18.00"  text-anchor="middle">
+		<text><tspan font-family="DejaVu Sans" >4/3 h20 — lower demand (12,797 vehicles)</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+</g>
+</svg>
+

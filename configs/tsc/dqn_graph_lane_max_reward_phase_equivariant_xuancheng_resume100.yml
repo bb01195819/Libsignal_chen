@@ -1,0 +1,14 @@
+includes:
+  - configs/tsc/dqn_graph_lane_max_reward_phase_equivariant_xuancheng_guarded.yml
+
+trainer:
+  resume_episode: 100
+  # Replay is not part of the legacy checkpoint. Begin updates once every
+  # per-intersection buffer can provide a 64-transition batch.
+  learning_start: 64
+
+model:
+  load_dir: data/output_data/tsc/cityflow_dqn_graph_lane_max_reward_phase_equivariant/cityflow_xuancheng_graph_lane_max_phase_equivariant_h20/xuancheng_graph_lane_max_reward_phase_equivariant_0403h20_seed0_200/model
+  # The original run had already reached epsilon_min before episode 100.
+  epsilon: 0.01
+  epsilon_min: 0.01

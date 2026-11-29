@@ -26,7 +26,7 @@ trainer:
   steps: 3600
   test_steps: 3600
   action_interval: 10
-  episodes: 2000
+  episodes: 200
   update_model_rate: 1
   update_target_rate: 10
   # save_dir: data/output_data/task_name/dataset_dir/model_name
@@ -63,5 +63,5 @@ traffic:
   IF_GUI: True
   DEBUG: False
   INTERVAL: 1
-  SAVEREPLAY: True
+  SAVEREPLAY: False
   RLTRAFFICLIGHT: True

@@ -1,0 +1,19 @@
+includes:
+  - configs/tsc/dqn.yml
+
+# Three rotating training flows.  2023-04-06 07:00 replaces the
+# 2023-04-03 07:00 flow that intermittently triggered CityFlow's router assert.
+world:
+  saveReplay: false
+  train_flow_files:
+    - raw_data/xuancheng/flow_2023_04_04_hour07_cityflow_od_repaired.json
+    - raw_data/xuancheng/flow_2023_04_02_hour15_cityflow_od_repaired.json
+    - raw_data/xuancheng/flow_2023_04_06_hour07_cityflow_od_repaired.json
+  test_flow_file: raw_data/xuancheng/flow_2023_04_07_hour15_cityflow_od_repaired.json
+
+trainer:
+  episodes: 3
+  test_when_train: true
+
+model:
+  test_model: false

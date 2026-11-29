@@ -1,0 +1,40 @@
+includes:
+  - configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml
+
+world:
+  saveReplay: false
+  train_flow_files:
+    - raw_data/xuancheng/flow_2023_04_03_first_hour_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour01_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour02_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour03_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour04_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour05_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour06_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour07_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour08_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour09_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour10_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour11_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour12_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour13_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour14_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour15_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour16_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour17_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour18_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour19_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour20_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour21_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour22_cityflow_od_repaired_signal_legal_v2.json
+    - raw_data/xuancheng/flow_2023_04_03_hour23_cityflow_od_repaired_signal_legal_v2.json
+  test_flow_file: raw_data/xuancheng/flow_2023_04_05_hour09_cityflow_od_repaired_signal_legal_v2.json
+
+trainer:
+  episodes: 200
+  test_when_train: true
+
+model:
+  name: dqn_lane_max_reward
+  train_model: true
+  test_model: true

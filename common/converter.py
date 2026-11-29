@@ -143,6 +143,16 @@ def parse_args():
     # parser.add_argument("--sumotraffic", type=str,
     #                     default='hangzhou_4x4_gudang_18041610_1h/hangzhou_4x4_gudang_18041610_1h.rou.xml')
 
+    # cityflow2sumo (kept separate from the SUMO-to-CityFlow arguments above)
+    parser.add_argument("--or_cityflownet", type=str,
+                        help="CityFlow roadnet path relative to data/raw_data")
+    parser.add_argument("--sumonet", type=str,
+                        help="output SUMO net path relative to data/raw_data")
+    parser.add_argument("--or_cityflowtraffic", type=str,
+                        help="CityFlow flow path relative to data/raw_data")
+    parser.add_argument("--sumotraffic", type=str,
+                        help="output SUMO route path relative to data/raw_data")
+
     return parser.parse_args()
 
 
@@ -912,7 +922,10 @@ def sort_roads(roadnet):
     # sort each intersection's in roads according to NESW(default order in SUMO).
     for i,d in zip(intersections.items(),directions.items()):
         assert len(i[1]) == len(d[1])
-        order = sorted(range(len(i[1])),key=lambda x: (d[1][x], i[1][x]))
+        # Several roads can have the same geometric direction.  Dictionaries
+        # are not orderable in Python 3, so use the stable road ID as the
+        # deterministic tie-breaker instead of the road dictionary itself.
+        order = sorted(range(len(i[1])), key=lambda x: (d[1][x], i[1][x]['id']))
         ordered[i[0]] = [i[1][x]['id'] for x in order]
     return ordered
 
@@ -1036,39 +1049,25 @@ def cityflow2sumo_net(args):
                 con.setAttribute('toLane', str(
                     abs(end_num_lanelinks-lanelink['endLaneIndex'])))
                 root_con.appendChild(con)
-        if not inter['virtual']:
-            # tll.xml,in cityflow setting, conside G, r and y phase
-            tll = doc_node.createElement('tlLogic')
+        if not inter['virtual'] and phase_num_all > 0:
+            # Preserve CityFlow's declared signal phases directly.  Some real
+            # roadnets contain several short green phases, so duration alone
+            # cannot identify a yellow phase.
+            tll = doc_tll.createElement('tlLogic')
             tll.setAttribute('id', inter['id'])
             tll.setAttribute('type', 'static')
             tll.setAttribute('programID', '0')
             tll.setAttribute('offset', '0')
-            yellow_state = ['r'] * phase_num_all
-            for idx,light in enumerate(inter['trafficLight']['lightphases']):
+            for light in inter['trafficLight']['lightphases']:
                 state = ['r'] * phase_num_all
-                if idx != 0 and light['availableRoadLinks'] is not None: # idx=0 means yellow phase
-                    # take the situation about there being red light for all lanes except turning right lanes into account
-                    single_phase = ['y'] if light['time'] <= 5 else ['G']
-                    for act_roadlink in light['availableRoadLinks']:
-                        state[phase_dic[act_roadlink][0]:sum(phase_dic[act_roadlink])] = single_phase*phase_dic[act_roadlink][1]
-                    # add yellow phase behind green phase
-                    phase = doc_node.createElement('phase')
-                    phase.setAttribute('duration', str(light['time']))
-                    phase.setAttribute('state', ''.join(state))
-                    tll.appendChild(phase)
-                    root_tll.appendChild(tll)
-                    # add yellow phase behind green phase
-                    phase_y = doc_node.createElement('phase')
-                    # TODO set different yellow time
-                    phase_y.setAttribute('duration', '5')
-                    phase_y.setAttribute('state', ''.join(yellow_state))
-                    tll.appendChild(phase_y)
-                    root_tll.appendChild(tll)
-                if light['time'] <= 5:
-                    # first should set yellow phase, then can add this yellow phase when adding a green phase
-                    assert idx == 0
-                    for act_roadlink in light['availableRoadLinks']:
-                        yellow_state[phase_dic[act_roadlink][0]:sum(phase_dic[act_roadlink])] = ['s']*phase_dic[act_roadlink][1]
+                for act_roadlink in light.get('availableRoadLinks') or []:
+                    start, count = phase_dic[act_roadlink]
+                    state[start:start + count] = ['G'] * count
+                phase = doc_tll.createElement('phase')
+                phase.setAttribute('duration', str(max(1, light['time'])))
+                phase.setAttribute('state', ''.join(state))
+                tll.appendChild(phase)
+            root_tll.appendChild(tll)
                       
     fp_node = open(sumo_node, 'w')
     doc_node.writexml(fp_node, addindent='\t', newl='\n', encoding="utf-8")

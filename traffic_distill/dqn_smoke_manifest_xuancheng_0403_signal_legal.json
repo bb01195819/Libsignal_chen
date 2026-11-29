@@ -1,0 +1,13 @@
+{
+  "description": "Xuancheng 0403h00 distillation with the latest completed DQN lane-max-reward teacher (seed 2, epoch 200).",
+  "networks": [
+    {
+      "network_id": "xuancheng",
+      "sim_config": "configs/sim/cityflow_xuancheng_lane_reward_seed2.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_lane_reward_seed2/xuancheng_dqn_lane_max_reward_0403h00_seed2_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    }
+  ]
+}

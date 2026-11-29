@@ -1,5 +1,7 @@
 import gym
 import numpy as np
+from common.traffic_observation import TrafficObservation
+from common.queue_head_observation import QUEUE_MODES
 
 
 class TSCEnv(gym.Env):
@@ -12,7 +14,9 @@ class TSCEnv(gym.Env):
     metric: Metric object, used to calculate evaluation metric
     """
 
-    def __init__(self, world, agents, metric):
+    def __init__(self, world, agents, metric, traffic_modes=None,
+                 traffic_diagnostics=False, action_interval=10, queue_head_diagnostics=False,
+                 phase_diagnostics=False, event_tracking=False):
         """
         :param world: one world object to interact with agents. Support multi world
         objects in different TSCEnvs.
@@ -31,6 +35,24 @@ class TSCEnv(gym.Env):
         # total action space of all agents.
         self.action_space = gym.spaces.MultiDiscrete(action_dims)
         self.metric = metric
+        self.traffic_observation = None
+        modes = set(traffic_modes or ())
+        queue_modes = QUEUE_MODES & modes
+        if len(queue_modes) > 1 or (queue_modes and "recent" in modes):
+            raise ValueError("Queue-waiting and recent-flow modes reuse the same input slot")
+        if queue_modes & {"wait_plus_space", "wait_plus_tail"} and "space" in modes:
+            raise ValueError("The additional queue-head feature and phase space reuse the same input slot")
+        if traffic_modes is not None or traffic_diagnostics or event_tracking:
+            if not hasattr(world, "roadnet") or world.interval != 1:
+                raise ValueError("Pilot traffic observations require CityFlow with 1-second ticks")
+            self.traffic_observation = TrafficObservation(
+                world, action_interval, "recent" in modes, traffic_diagnostics,
+                bool(queue_modes) or queue_head_diagnostics,
+                phase_diagnostics,
+                event_tracking=event_tracking,
+                track_wait_tail="wait_plus_tail" in modes,
+            )
+            world.traffic_observation = self.traffic_observation
 
     def step(self, actions):
         """
@@ -42,6 +64,10 @@ class TSCEnv(gym.Env):
         else:
             assert len(actions) == self.n_agents
         self.world.step(actions)
+        if self.traffic_observation is not None:
+            self.traffic_observation.step()
+            if self.traffic_observation.phase_diagnostics:
+                self.traffic_observation.record_phases(actions)
 
         if not len(self.agents) == 1:
             obs = [agent.get_ob() for agent in self.agents]
@@ -59,6 +85,8 @@ class TSCEnv(gym.Env):
 
     def reset(self):
         self.world.reset()
+        if self.traffic_observation is not None:
+            self.traffic_observation.reset()
         if not len(self.agents) == 1:
             obs = [agent.get_ob() for agent in self.agents]  # [agent, sub_agent==1, feature]
             # obs = np.expand_dims(np.array(obs),axis=1)

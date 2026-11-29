@@ -1,0 +1,16 @@
+includes:
+  - configs/tsc/fixedtime.yml
+world:
+  seed: 0
+  saveReplay: true
+model:
+  train_model: false
+  test_model: true
+  load_model: false
+  t_fixed: 30
+trainer:
+  episodes: 1
+  test_steps: 3600
+  test_when_train: false
+logger:
+  save_model: false

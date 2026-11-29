@@ -42,7 +42,10 @@ class TSCTask(BaseTask):
             if Registry.mapping['model_mapping']['setting'].param['train_model']:
                 self.trainer.train()
             if Registry.mapping['model_mapping']['setting'].param['test_model']:
-                self.trainer.test()
+                # A standalone evaluator must reload a saved checkpoint; after
+                # training, parameters are already resident in memory.
+                load_model = Registry.mapping['model_mapping']['setting'].param.get('load_model', False)
+                self.trainer.test(drop_load=not load_model)
         except RuntimeError as e:
             self._process_error(e)
             raise e

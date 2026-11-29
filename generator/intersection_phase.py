@@ -38,7 +38,13 @@ class IntersectionPhaseGenerator():
         :param: None
         :return ret: result based on current phase
         '''
-        ret = [self.I.current_phase]
+        # SUMO's current_phase indexes the expanded program that also contains
+        # generated yellow phases, while an agent acts in the compact green
+        # phase space. virtual_phase stores that compact action index.
+        if hasattr(self.I, "virtual_phase"):
+            ret = [self.I.virtual_phase]
+        else:
+            ret = [self.I.current_phase]
 
         if self.negative:
             ret = ret * (-1)
@@ -60,5 +66,4 @@ if __name__ == "__main__":
         if _ % 10 != 0:
             continue
         print(ret)
-
 

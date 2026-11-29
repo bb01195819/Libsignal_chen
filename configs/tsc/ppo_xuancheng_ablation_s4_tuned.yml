@@ -1,0 +1,10 @@
+includes:
+  - configs/tsc/ppo_xuancheng_ablation_s3_relu.yml
+
+# Stage 4 = stages 1+2+3 + conservative PPO hyperparameter adjustment.
+# A longer return horizon, larger/stabler minibatches, and more entropy are
+# changed together as the requested final cumulative experiment.
+model:
+  gamma: 0.99
+  batch_size: 128
+  entropy_coef: 0.01

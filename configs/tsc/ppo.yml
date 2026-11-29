@@ -4,6 +4,7 @@ includes:
 
 model:
   name: ppo
+  train_model: True
   graphic: False
   vehicle_max: 1
   learning_rate: 0.001
@@ -42,7 +43,7 @@ logger:
   get_attention: False
   ave_model: True
   save_model: True
-  save_rate: 20
+  save_rate: 100
   train_model: True
   test_model: True
   load_model: False
@@ -63,5 +64,5 @@ traffic:
   IF_GUI: True
   DEBUG: False
   INTERVAL: 1
-  SAVEREPLAY: True
+  SAVEREPLAY: False
   RLTRAFFICLIGHT: True

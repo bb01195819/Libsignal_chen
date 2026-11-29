@@ -1,0 +1,6 @@
+includes:
+  - configs/tsc/ppo_xuancheng_ablation_s2_normalized.yml
+
+# Stage 3 = stages 1+2 + ReLU actor/critic backbone.
+model:
+  activation: relu

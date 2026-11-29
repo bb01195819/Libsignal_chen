@@ -94,7 +94,7 @@ def build_config(args):
     position args:
     -args: command line arguments take in from run.py
     """
-    agent_name = os.path.join('./configs', args.task, f'{args.agent}.yml')
+    agent_name = args.config or os.path.join('./configs', args.task, f'{args.agent}.yml')
     config, duplicates_warning = load_config(agent_name)
     config.update({'command': args.__dict__})
     return config, duplicates_warning

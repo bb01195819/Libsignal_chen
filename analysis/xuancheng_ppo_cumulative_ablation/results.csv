@@ -1,0 +1,9 @@
+stage,description,flow,model_seed,simulator_seed,travel_time_s,queue,delay,throughput,completion_pct,mean_reward,completed,demand,source_log
+s1_lane_max,1: lane-max reward,h07,42,0,1156.4061,31.6043,0.343,9049,25.65,-6083.2109,9049,35284,data/output_data/tsc/batch/xuancheng_ppo_ablation_s1_lane_max_h07_seed0_200.log
+s1_lane_max,1: lane-max reward,h20,42,0,381.4367,2.2407,0.0634,10721,83.78,-485.8296,10721,12797,data/output_data/tsc/batch/xuancheng_ppo_ablation_s1_lane_max_h20_seed0_200.log
+s2_normalized,1+2: lane-max + capacity normalization,h07,42,0,1286.2947,37.4485,0.3882,6571,18.62,-7200.5859,6571,35284,data/output_data/tsc/batch/xuancheng_ppo_ablation_s2_normalized_h07_seed0_200.log
+s2_normalized,1+2: lane-max + capacity normalization,h20,42,0,522.7148,6.2259,0.1379,9645,75.37,-1363.7573,9645,12797,data/output_data/tsc/batch/xuancheng_ppo_ablation_s2_normalized_h20_seed0_200.log
+s3_relu,1+2+3: lane-max + normalization + ReLU,h07,42,0,1291.6434,37.7219,0.3955,6519,18.48,-7202.5527,6519,35284,data/output_data/tsc/batch/xuancheng_ppo_ablation_s3_relu_h07_seed0_200.log
+s3_relu,1+2+3: lane-max + normalization + ReLU,h20,42,0,660.2617,9.1615,0.1695,8665,67.71,-1823.9475,8665,12797,data/output_data/tsc/batch/xuancheng_ppo_ablation_s3_relu_h20_seed0_200.log
+s4_tuned,1+2+3+4: previous + tuned PPO,h07,42,0,1473.7111,46.5028,0.4571,2852,8.08,-8652.541,2852,35284,data/output_data/tsc/batch/xuancheng_ppo_ablation_s4_tuned_h07_seed0_200.log
+s4_tuned,1+2+3+4: previous + tuned PPO,h20,42,0,1223.2501,19.2018,0.2744,4077,31.86,-3860.5347,4077,12797,data/output_data/tsc/batch/xuancheng_ppo_ablation_s4_tuned_h20_seed0_200.log

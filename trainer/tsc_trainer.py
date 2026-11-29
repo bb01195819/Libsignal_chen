@@ -1,5 +1,9 @@
 import os
+import json
+import gc
+import ctypes
 import numpy as np
+import torch
 from common.metrics import Metrics
 from environment import TSCEnv
 from common.registry import Registry
@@ -30,10 +34,27 @@ class TSCTrainer(BaseTrainer):
         self.buffer_size = Registry.mapping['trainer_mapping']['setting'].param['buffer_size']
         self.action_interval = Registry.mapping['trainer_mapping']['setting'].param['action_interval']
         self.save_rate = Registry.mapping['logger_mapping']['setting'].param['save_rate']
+        self.checkpoint_episodes = Registry.mapping['trainer_mapping']['setting'].param.get(
+            'checkpoint_episodes'
+        )
         self.learning_start = Registry.mapping['trainer_mapping']['setting'].param['learning_start']
         self.update_model_rate = Registry.mapping['trainer_mapping']['setting'].param['update_model_rate']
         self.update_target_rate = Registry.mapping['trainer_mapping']['setting'].param['update_target_rate']
         self.test_when_train = Registry.mapping['trainer_mapping']['setting'].param['test_when_train']
+        self.resume_episode = Registry.mapping['trainer_mapping']['setting'].param.get(
+            'resume_episode'
+        )
+        self.memory_guard = Registry.mapping['trainer_mapping']['setting'].param.get(
+            'memory_guard', False
+        )
+        self.train_flow_files = Registry.mapping['world_mapping']['setting'].param.get('train_flow_files', [])
+        self.test_flow_file = Registry.mapping['world_mapping']['setting'].param.get('test_flow_file')
+        self.replay_episodes = set(
+            Registry.mapping['world_mapping']['setting'].param.get('replay_episodes', [])
+        )
+        self.replay_final_only = Registry.mapping['world_mapping']['setting'].param.get(
+            'replay_final_only', False
+        )
         # replay file is only valid in cityflow now. 
         # TODO: support SUMO and Openengine later
         
@@ -108,7 +129,17 @@ class TSCTrainer(BaseTrainer):
         :return: None
         '''
         # TODO: finalized list or non list
-        self.env = TSCEnv(self.world, self.agents, self.metric)
+        model = Registry.mapping['model_mapping']['setting'].param
+        settings = Registry.mapping['trainer_mapping']['setting'].param
+        self.env = TSCEnv(
+            self.world, self.agents, self.metric,
+            traffic_modes=model.get('pilot_features'),
+            event_tracking=model.get('zero_discharge_replay', False),
+            traffic_diagnostics=settings.get('pilot_diagnostics', False),
+            action_interval=settings['action_interval'],
+            queue_head_diagnostics=settings.get('pilot_queue_head_diagnostics', False),
+            phase_diagnostics=settings.get('pilot_phase_diagnostics', False),
+        )
 
     def train(self):
         '''
@@ -118,17 +149,56 @@ class TSCTrainer(BaseTrainer):
         :param: None
         :return: None
         '''
+        start_episode = 0
+        if self.resume_episode is not None:
+            load_dir = Registry.mapping['model_mapping']['setting'].param.get('load_dir')
+            if not load_dir:
+                raise ValueError('trainer.resume_episode requires model.load_dir')
+            for agent in self.agents:
+                model_name = os.path.join(
+                    load_dir, f'{self.resume_episode}_{agent.rank}.pt'
+                )
+                state = torch.load(
+                    model_name, map_location='cpu', weights_only=True
+                )
+                # Keep the freshly-created model objects so the optimizer still
+                # references their parameters; only restore learned weights.
+                agent.model.load_state_dict(state)
+                agent.target_model.load_state_dict(state)
+            start_episode = int(self.resume_episode) + 1
+            self.logger.info(
+                'Resuming training after episode %d from %s; replay and optimizer restart empty',
+                self.resume_episode, load_dir,
+            )
+
         total_decision_num = 0
         flush = 0
-        for e in range(self.episodes):
+        for e in range(start_episode, self.episodes):
+            if self.train_flow_files:
+                if not hasattr(self.world, 'switch_flow'):
+                    raise ValueError("This simulator does not support train_flow_files")
+                flow_file = self.train_flow_files[e % len(self.train_flow_files)]
+                self.world.switch_flow(flow_file)
+                self.env.eng = self.world.eng
+                self.logger.info("Training episode %d uses flow: %s", e, flow_file)
             # TODO: check this reset agent
             self.metric.clear()
             last_obs = self.env.reset()  # agent * [sub_agent, feature]
 
             for a in self.agents:
                 a.reset()
+                if hasattr(a, "begin_replay_flow"):
+                    a.begin_replay_flow(flow_file if self.train_flow_files else None)
+            # SUMO rebuilds Intersection objects on reset. Re-read the initial
+            # observation after generators have been rebound to those objects.
+            last_obs = [agent.get_ob() for agent in self.agents]
             if Registry.mapping['command_mapping']['setting'].param['world'] == 'cityflow':
-                if self.save_replay and e % self.save_rate == 0:
+                save_this_replay = self.save_replay and not self.replay_final_only and (
+                    e in self.replay_episodes
+                    if self.replay_episodes
+                    else e % self.save_rate == 0
+                )
+                if save_this_replay:
                     self.env.eng.set_save_replay(True)
                     self.env.eng.set_replay_file(os.path.join(self.replay_file_dir, f"episode_{e}.txt"))
                 else:
@@ -186,18 +256,43 @@ class TSCTrainer(BaseTrainer):
             else:
                 mean_loss = 0
             
+            completion = self.metric.completion()
             self.writeLog("TRAIN", e, self.metric.real_average_travel_time(),\
-                mean_loss, self.metric.rewards(), self.metric.queue(), self.metric.delay(), self.metric.throughput())
-            self.logger.info("step:{}/{}, q_loss:{}, rewards:{}, queue:{}, delay:{}, throughput:{}".format(i, self.steps,\
-                mean_loss, self.metric.rewards(), self.metric.queue(), self.metric.delay(), int(self.metric.throughput())))
-            if e % self.save_rate == 0:
-                [ag.save_model(e=e) for ag in self.agents]
+                mean_loss, self.metric.rewards(), self.metric.queue(), self.metric.delay(), self.metric.throughput(), *completion)
+            self.logger.info("step:{}/{}, q_loss:{}, rewards:{}, queue:{}, delay:{}, throughput:{}, completion:{}/{} ({:.2%})".format(i, self.steps,\
+                mean_loss, self.metric.rewards(), self.metric.queue(), self.metric.delay(), int(self.metric.throughput()),\
+                completion[0], completion[1], completion[2]))
+            if self.checkpoint_episodes is None:
+                if e % self.save_rate == 0:
+                    [ag.save_model(e=e) for ag in self.agents]
+            elif e + 1 < self.episodes and e + 1 in self.checkpoint_episodes:
+                [ag.save_model(e=e + 1) for ag in self.agents]
             self.logger.info("episode:{}/{}, real avg travel time:{}".format(e, self.episodes, self.metric.real_average_travel_time()))
+            self._log_control_diagnostics('train', e)
             for j in range(len(self.world.intersections)):
                 self.logger.debug("intersection:{}, mean_episode_reward:{}, mean_queue:{}".format(j, self.metric.lane_rewards()[j],\
                      self.metric.lane_queue()[j]))
             if self.test_when_train:
                 self.train_test(e)
+            if self.memory_guard:
+                episode_loss.clear()
+                gc.collect()
+                try:
+                    ctypes.CDLL('libc.so.6').malloc_trim(0)
+                except (OSError, AttributeError):
+                    pass
+                rss_kib = 0
+                with open('/proc/self/status') as status:
+                    for line in status:
+                        if line.startswith('VmRSS:'):
+                            rss_kib = int(line.split()[1])
+                            break
+                self.logger.info(
+                    'Memory guard episode=%d rss_mib=%.1f replay_min=%d replay_max=%d',
+                    e, rss_kib / 1024.0,
+                    min(len(agent.replay_buffer) for agent in self.agents),
+                    max(len(agent.replay_buffer) for agent in self.agents),
+                )
         # self.dataset.flush([ag.replay_buffer for ag in self.agents])
         [ag.save_model(e=self.episodes) for ag in self.agents]
 
@@ -209,10 +304,19 @@ class TSCTrainer(BaseTrainer):
         :param e: number of episode
         :return self.metric.real_average_travel_time: travel time of vehicles
         '''
+        if self.test_flow_file:
+            if not hasattr(self.world, 'switch_flow'):
+                raise ValueError("This simulator does not support test_flow_file")
+            self.world.switch_flow(self.test_flow_file)
+            self.env.eng = self.world.eng
+            self.logger.info("Held-out test for episode %d uses flow: %s", e, self.test_flow_file)
         obs = self.env.reset()
         self.metric.clear()
+        if self.replay_final_only and Registry.mapping['command_mapping']['setting'].param['world'] == 'cityflow':
+            self.env.eng.set_save_replay(False)
         for a in self.agents:
             a.reset()
+        obs = [agent.get_ob() for agent in self.agents]
         for i in range(self.test_steps):
             if i % self.action_interval == 0:
                 phases = np.stack([ag.get_phase() for ag in self.agents])
@@ -229,11 +333,13 @@ class TSCTrainer(BaseTrainer):
                 self.metric.update(rewards)
             if all(dones):
                 break
-        self.logger.info("Test step:{}/{}, travel time :{}, rewards:{}, queue:{}, delay:{}, throughput:{}".format(\
+        completion = self.metric.completion()
+        self.logger.info("Test step:{}/{}, travel time :{}, rewards:{}, queue:{}, delay:{}, throughput:{}, completion:{}/{} ({:.2%})".format(\
             e, self.episodes, self.metric.real_average_travel_time(), self.metric.rewards(),\
-            self.metric.queue(), self.metric.delay(), int(self.metric.throughput())))
+            self.metric.queue(), self.metric.delay(), int(self.metric.throughput()), completion[0], completion[1], completion[2]))
         self.writeLog("TEST", e, self.metric.real_average_travel_time(),\
-            100, self.metric.rewards(),self.metric.queue(),self.metric.delay(), self.metric.throughput())
+            100, self.metric.rewards(),self.metric.queue(),self.metric.delay(), self.metric.throughput(), *completion)
+        self._log_control_diagnostics('validation', e)
         return self.metric.real_average_travel_time()
 
     def test(self, drop_load=True):
@@ -244,6 +350,15 @@ class TSCTrainer(BaseTrainer):
         :param drop_load: decide whether to load pretrained model's parameters
         :return self.metric: including queue length, throughput, delay and travel time
         '''
+        # A standalone evaluation starts from the simulator's default flow.
+        # When an experiment defines a held-out demand file, select it here as
+        # well (train_test already performs the same switch during training).
+        if self.test_flow_file:
+            if not hasattr(self.world, 'switch_flow'):
+                raise ValueError("This simulator does not support test_flow_file")
+            self.world.switch_flow(self.test_flow_file)
+            self.env.eng = self.world.eng
+            self.logger.info("Standalone test uses flow: %s", self.test_flow_file)
         if Registry.mapping['command_mapping']['setting'].param['world'] == 'cityflow':
             if self.save_replay:
                 self.env.eng.set_save_replay(True)
@@ -257,6 +372,7 @@ class TSCTrainer(BaseTrainer):
         obs = self.env.reset()
         for a in self.agents:
             a.reset()
+        obs = [agent.get_ob() for agent in self.agents]
         for i in range(self.test_steps):
             if i % self.action_interval == 0:
                 phases = np.stack([ag.get_phase() for ag in self.agents])
@@ -273,11 +389,38 @@ class TSCTrainer(BaseTrainer):
                 self.metric.update(rewards)
             if all(dones):
                 break
-        self.logger.info("Final Travel Time is %.4f, mean rewards: %.4f, queue: %.4f, delay: %.4f, throughput: %d" % (self.metric.real_average_travel_time(), \
-            self.metric.rewards(), self.metric.queue(), self.metric.delay(), self.metric.throughput()))
+        completion = self.metric.completion()
+        self.logger.info("Final Travel Time is %.4f, mean rewards: %.4f, queue: %.4f, delay: %.4f, throughput: %d, legacy_throughput: %d, completion: %d/%d (%.2f%%)" % (self.metric.real_average_travel_time(), \
+            self.metric.rewards(), self.metric.queue(), self.metric.delay(), self.metric.throughput(),\
+            self.metric.legacy_throughput(), completion[0], completion[1], completion[2] * 100))
+        self._log_control_diagnostics('final')
+        observation = self.env.traffic_observation
+        if observation is not None and observation.diagnostics:
+            output = Registry.mapping['logger_mapping']['path'].path
+            with open(os.path.join(output, 'traffic_summary.json'), 'w') as handle:
+                json.dump(observation.summary(), handle, indent=2)
+            observation.save_trace(os.path.join(output, 'traffic_trace.npz'))
         return self.metric
 
-    def writeLog(self, mode, step, travel_time, loss, cur_rwd, cur_queue, cur_delay, cur_throughput):
+    def _log_control_diagnostics(self, stage, episode=None):
+        details = [ag.get_control_diagnostics() for ag in self.agents
+                   if hasattr(ag, 'get_control_diagnostics')]
+        if not details:
+            return
+        label = stage if episode is None else f'{stage}_{episode:03d}'
+        directory = os.path.join(Registry.mapping['logger_mapping']['path'].path, 'control_diagnostics')
+        os.makedirs(directory, exist_ok=True)
+        with open(os.path.join(directory, label + '.json'), 'w') as handle:
+            json.dump(details, handle, indent=2)
+        self.logger.info(
+            'Control guard %s: overrides=%d, max queued-movement red=%.1fs, max lane spillback penalty=%.3f',
+            label, sum(x['guard_overrides'] for x in details),
+            max(x['max_queued_red_seconds'] for x in details),
+            max(x['max_spillback_penalty'] for x in details),
+        )
+
+    def writeLog(self, mode, step, travel_time, loss, cur_rwd, cur_queue, cur_delay, cur_throughput,
+                 completed, eligible, completion_rate):
         '''
         writeLog
         Write log for record and debug.
@@ -290,12 +433,15 @@ class TSCTrainer(BaseTrainer):
         :param cur_queue: current queue length
         :param cur_delay: current delay
         :param cur_throughput: current throughput
+        :param completed: number of vehicles that finished their trips
+        :param eligible: number of vehicles scheduled to depart so far
+        :param completion_rate: completed / eligible
         :return: None
         '''
         res = Registry.mapping['model_mapping']['setting'].param['name'] + '\t' + mode + '\t' + str(
             step) + '\t' + "%.1f" % travel_time + '\t' + "%.1f" % loss + "\t" +\
-            "%.2f" % cur_rwd + "\t" + "%.2f" % cur_queue + "\t" + "%.2f" % cur_delay + "\t" + "%d" % cur_throughput
+            "%.2f" % cur_rwd + "\t" + "%.2f" % cur_queue + "\t" + "%.2f" % cur_delay + "\t" + "%d" % cur_throughput + \
+            "\t" + "%d" % completed + "\t" + "%d" % eligible + "\t" + "%.6f" % completion_rate
         log_handle = open(self.log_file, "a")
         log_handle.write(res + "\n")
         log_handle.close()
-

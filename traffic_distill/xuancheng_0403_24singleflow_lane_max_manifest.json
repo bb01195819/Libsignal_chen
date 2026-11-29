@@ -1,0 +1,197 @@
+{
+  "description": "All 24 repaired and signal-legal Xuancheng 2023-04-03 hourly flows, each paired with its completed single-flow DQN lane-max-reward teacher.",
+  "networks": [
+    {
+      "network_id": "xuancheng_0403_h00",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h00.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker0_seed0/xuancheng_0403_latest_h00_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h01",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h01.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_seed0/xuancheng_0403_selected_bottom3_h01_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h02",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h02.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_seed0/xuancheng_0403_selected_bottom3_h02_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h03",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h03.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_seed0/xuancheng_0403_selected_bottom3_h03_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h04",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h04.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker1_seed0/xuancheng_0403_latest_h04_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h05",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h05.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker2_seed0/xuancheng_0403_latest_h05_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h06",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h06.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_seed0/xuancheng_0403_selected_near_mean_h06_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h07",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h07.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_seed0/xuancheng_0403_selected_top3_h07_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h08",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h08.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker0_seed0/xuancheng_0403_latest_h08_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h09",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h09.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker1_seed0/xuancheng_0403_latest_h09_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h10",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h10.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker2_seed0/xuancheng_0403_latest_h10_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h11",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h11.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker2_seed0/xuancheng_0403_latest_h11_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h12",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h12.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker1_seed0/xuancheng_0403_latest_h12_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h13",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h13.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker0_seed0/xuancheng_0403_latest_h13_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h14",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h14.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker1_seed0/xuancheng_0403_latest_h14_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h15",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h15.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker2_seed0/xuancheng_0403_latest_h15_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h16",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h16.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker0_seed0/xuancheng_0403_latest_h16_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h17",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h17.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker2_seed0/xuancheng_0403_latest_h17_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h18",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h18.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker1_seed0/xuancheng_0403_latest_h18_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h19",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h19.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_seed0/xuancheng_0403_selected_near_mean_h19_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h20",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h20.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_seed0/xuancheng_0403_selected_near_mean_h20_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h21",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h21.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker0_seed0/xuancheng_0403_latest_h21_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h22",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h22.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker1_seed0/xuancheng_0403_latest_h22_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    },
+    {
+      "network_id": "xuancheng_0403_h23",
+      "sim_config": "configs/sim/distill_xuancheng_0403_24h/h23.cfg",
+      "model_config": "configs/tsc/dqn_lane_max_reward_xuancheng_0403h00.yml",
+      "model_directory": "data/output_data/tsc/cityflow_dqn_lane_max_reward/cityflow_xuancheng_signal_legal_v2_worker0_seed0/xuancheng_0403_latest_h23_dqn_lane_max_reward_simseed0_200/model",
+      "checkpoint_episode": 200,
+      "expected_intersections": 119
+    }
+  ]
+}

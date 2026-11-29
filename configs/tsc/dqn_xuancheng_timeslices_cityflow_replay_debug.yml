@@ -1,0 +1,27 @@
+includes:
+  - configs/tsc/dqn.yml
+
+# Diagnostic run for the reproducible CityFlow Router::update assertion.
+# Keep this separate from the normal experiment so every training episode can
+# be replayed without changing the production configuration.
+world:
+  saveReplay: true
+  # Reproduce the same learning history, but record only the episode that
+  # previously triggered CityFlow's Router::update assertion.
+  replay_episodes:
+    - 14
+  train_flow_files:
+    - raw_data/xuancheng/flow_2023_04_04_hour07_cityflow_valid.json
+    - raw_data/xuancheng/flow_2023_04_02_hour15_cityflow_valid.json
+    - raw_data/xuancheng/flow_2023_04_03_hour07_cityflow_valid.json
+  test_flow_file: raw_data/xuancheng/flow_2023_04_07_hour15_cityflow_valid.json
+
+trainer:
+  episodes: 15
+  test_when_train: true
+
+model:
+  test_model: true
+
+logger:
+  save_rate: 100
